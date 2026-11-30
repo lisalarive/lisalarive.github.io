@@ -20,6 +20,9 @@ body {
   background-color: #ffffff;
   border-bottom: 2px solid var(--bleu-logo);
   padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .bandeau img {
@@ -167,5 +170,20 @@ h2 {
 }
 
 .voir-projet:hover {
+  background-color: var(--marine);
+}
+
+/* Gros bouton CV dans le bandeau */
+.bouton-cv {
+  background-color: var(--bleu-titres);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.15rem;
+  padding: 12px 32px;
+  border-radius: 8px;
+}
+
+.bouton-cv:hover {
   background-color: var(--marine);
 }
