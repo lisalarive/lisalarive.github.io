@@ -3,68 +3,494 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lisa Larive</title>
-
-  <!-- Balise de validation Google -->
+  <title>Lisa Larive · Data Science & IA</title>
+  <meta name="description" content="Lisa Larive, étudiante en L3 Informatique à Sorbonne Université. Recherche de stage en Data Science / IA, idéalement dans la santé, du 1er juillet au 20 août 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lisa Larive · Data Science & IA">
+  <meta property="og:description" content="Étudiante en L3 Informatique à Sorbonne Université. Recherche de stage en Data Science / IA du 1er juillet au 20 août 2027.">
+  <meta property="og:url" content="https://larivelisa.dev/">
+  <meta property="og:image" content="https://larivelisa.dev/img/apercu-partage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="cwnigv24712oicM2fCa02X595oEKiSxAobTyKqOkRt8" />
-
-  <!-- Icône dans l'onglet du navigateur -->
-  <!-- Lettres foncées en mode jour, lettres claires en mode nuit -->
   <link rel="icon" type="image/png" href="img/logo_ia_favicon.png" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" href="img/logo_ia_favicon_nuit.png" media="(prefers-color-scheme: dark)">
-
-  <!-- Police Poppins (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
-
-  <!-- Feuille de style -->
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/reglages.js"></script>
 </head>
 <body>
+  <a href="#haut" class="evitement">Aller au contenu</a>
+  <div class="chargement" aria-hidden="true"><img class="logo-jour" src="img/chargement.webp" alt="" width="339" height="171"><img class="logo-nuit" src="img/chargement_nuit.webp" alt="" width="339" height="171"></div>
 
-  <!-- Bandeau avec le logo -->
   <header class="bandeau">
-    <img src="img/logo_lisa_ia.png" alt="Logo Lisa">
-    <a href="cv/" class="bouton-cv">Mon CV</a>
+    <div class="progression"><span></span></div>
+    <a href="#haut" class="logo"><img src="img/logo_lisa.png" alt="Lisa Larive, accueil" width="256" height="120"></a>
+    <div class="bandeau-droite">
+      <div class="affichage">
+        <button class="bouton bouton-petit bouton-clair ouvrir-affichage" title="Affichage" aria-expanded="false" aria-controls="choix-affichage"><img class="picto" src="img/pictos/reglages.png" alt=""><span>Affichage</span></button>
+        <div class="choix-affichage" id="choix-affichage">
+          <button class="bascule-recruteur" aria-pressed="false"><img class="picto" src="img/pictos/mode-recruteur.png" alt=""><span>Mode recruteur</span></button>
+          <button class="bascule-theme" aria-pressed="false"><img class="picto" src="img/pictos/mode-sombre.png" alt=""><span>Mode nuit</span></button>
+          <button class="bascule-nb" aria-pressed="false"><img class="picto" src="img/pictos/mode-noir-et-blanc.png" alt=""><span>Noir et blanc</span></button>
+          <button class="bascule-calme" aria-pressed="false"><img class="picto" src="img/pictos/sans-distractions.png" alt=""><span>Sans distraction</span></button>
+          <button class="bascule-langue" lang="en"><img class="picto" src="img/pictos/langue-anglais.png" alt=""><span>English</span></button>
+        </div>
+      </div>
+      <a href="#cv" class="bouton bouton-petit cacher-mobile">Voir mon CV</a>
+      <button class="ouvrir-menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
   </header>
 
-  <main>
-    <h1>Lisa Larive</h1>
-    <p class="etudes">L3 Informatique à Sorbonne Université</p>
-    <p class="presentation">Après ma licence, je veux me spécialiser en data science et en intelligence artificielle.</p>
-    <p class="construction">Site en construction 🚧</p>
-
-    <!-- Section Projets -->
-    <h2>Mon projet</h2>
-    <div class="projet">
-      <div class="projet-entete">
-        <h3>Api Culture</h3>
-        <p class="note">Note : 18,6/20</p>
-      </div>
-
-      <div class="projet-contenu">
-      <p class="intro">
-        Application web de quiz interactif proposant plus de 27 000 questions générées automatiquement via l'API Gemini à partir de pages Wikipédia, réparties sur 6 thématiques et 3 niveaux de difficulté.
-      </p>
-
-      <details class="en-savoir-plus">
-        <summary>En savoir plus</summary>
-
-        <p class="technos">Python & FastAPI · HTML/CSS/JS · SQLite · Gemini API · Docker · GitLab CI/CD</p>
-
-        <ul>
-          <li><strong>Architecture & Code :</strong> Structure découplée backend/frontend. Code systématiquement documenté (docstrings) et sécurisé par des tests unitaires.</li>
-          <li><strong>Algorithme tolérant :</strong> Correcteur de réponses intelligent gérant la casse, les accents et les fautes de frappe (distance de Levenshtein).</li>
-          <li><strong>Démarche UX :</strong> Conception sur Figma et itérations basées sur des tests utilisateurs pour aboutir au design final responsive.</li>
-          <li><strong>Méthodologie :</strong> Développement structuré en appliquant les principes de gestion de projet (Agile, cycle en V).</li>
-        </ul>
-      </details>
-
-      <a href="https://larivelisa.dev/apiculture/frontend/index.html" target="_blank" class="voir-projet">Voir le projet</a>
-      </div>
+  <div class="voile"></div>
+  <nav class="panneau" id="menu" aria-label="Menu">
+    <button class="fermer-menu" aria-label="Fermer le menu">×</button>
+    <div class="groupe">
+      <p class="groupe-titre">Moi</p>
+      <a href="#haut"><img class="picto" src="img/pictos/accueil.png" alt="">Accueil</a>
+      <a href="#stage"><img class="picto" src="img/pictos/objectif.png" alt="">Recherche de stage</a>
+      <a href="#contact"><img class="picto" src="img/pictos/contact-mail.png" alt="">Contact</a>
+      <a href="#cv"><img class="picto" src="img/pictos/cv.png" alt="">Mon CV</a>
     </div>
+    <div class="groupe">
+      <p class="groupe-titre">Parcours</p>
+      <a href="#formation"><img class="picto" src="img/pictos/formation.png" alt="">Formation</a>
+      <a href="#tutorat"><img class="picto" src="img/pictos/ce-que-j-ai-appris.png" alt="">Tutorat</a>
+      <a href="#experiences"><img class="picto" src="img/pictos/experience.png" alt="">Expériences</a>
+    </div>
+    <div class="groupe">
+      <p class="groupe-titre">Réalisations</p>
+      <a href="#projets"><img class="picto" src="img/pictos/projets.png" alt="">Projets</a>
+      <a href="#certifications"><img class="picto" src="img/pictos/certification.png" alt="">Certifications</a>
+      <a href="#competences"><img class="picto" src="img/pictos/competences.png" alt="">Compétences</a>
+      <a href="#langues"><img class="picto" src="img/pictos/langue.png" alt="">Langues</a>
+    </div>
+    <div class="groupe">
+      <p class="groupe-titre">En dehors des cours</p>
+      <a href="#engagements"><img class="picto" src="img/pictos/equipe.png" alt="">Bénévolat et engagements</a>
+      <a href="#interets"><img class="picto" src="img/pictos/interets.png" alt="">Intérêts</a>
+      <a href="#passions"><img class="picto" src="img/pictos/coeur.png" alt="">Passions</a>
+    </div>
+  </nav>
+
+  <main id="haut">
+
+    <section class="accueil">
+      <div class="accueil-contenu">
+        <div class="accueil-texte">
+          <h1 class="ecriture">Lisa Larive</h1>
+          <p class="etudes">Étudiante en L3 Informatique à Sorbonne Université</p>
+          <div class="long">
+            <p>En terminale, un enseignant-chercheur de l'ENS est venu nous présenter ses travaux en IA appliquée à l'imagerie médicale. Il analysait des images de cellules pour détecter des maladies, et cette intervention m'a énormément marquée.</p>
+            <p>Aujourd'hui, je veux me spécialiser en data science et en IA appliquée à la santé, par exemple dans la détection de cancers.</p>
+            <p>Je suis déterminée et j'aime travailler en équipe. J'ai dirigé mes projets API-Culture et UFO-CATCHER, présenté mon parcours en informatique à plus de 900 collégiennes avec Elles bougent et accompagné les speakers d'Adopt AI au Grand Palais.</p>
+          </div>
+          <ul class="bref">
+            <li><strong>Stage</strong> · Data Science / IA, du 1er juillet au 20 août 2027</li>
+            <li><strong>Formation</strong> · L3 Informatique, Sorbonne Université · Bac mention Très Bien</li>
+            <li><strong>Compétences</strong> · Python · SQL · IA générative · FastAPI · C</li>
+            <li><strong>Projets</strong> · API-Culture (18,6/20) · First Row · UFO-CATCHER</li>
+            <li><strong>Expérience</strong> · Stage low-code chez NIDS Consulting</li>
+          </ul>
+        </div>
+        <div class="cadre-photo"><img class="photo" src="img/lisa.jpg" alt="Portrait de Lisa Larive" width="640" height="640"></div>
+      </div>
+
+      <div id="stage" class="stage">
+        <p class="stage-titre">Je recherche un stage en Data Science / IA</p>
+        <p>Idéalement dans la santé</p>
+        <p class="stage-dates">Du 1er juillet au 20 août 2027</p>
+        <div class="boutons">
+          <a href="#cv" class="bouton">Voir mon CV</a>
+          <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger mon CV</a>
+          <a href="#contact" class="bouton bouton-clair">Me contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><img class="picto" src="img/pictos/contact-mail.png" alt="">Contact</h2>
+      <div class="contacts">
+        <a href="mailto:lisa.larive.22@gmail.com" class="contact">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>lisa.larive.22@gmail.com</span>
+        </a>
+        <a href="https://www.linkedin.com/in/lisa-larive" target="_blank" rel="noopener" class="contact">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>linkedin.com/in/lisa-larive</span>
+        </a>
+        <a href="https://github.com/lisalarive" target="_blank" rel="noopener" class="contact">
+          <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>
+          <span>github.com/lisalarive</span>
+        </a>
+      </div>
+      <h3 class="sous-titre">Informations pratiques</h3>
+      <div class="infos">
+        <span class="info">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          Marne-la-Vallée
+        </span>
+        <span class="info">
+          <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+          Permis B
+        </span>
+        <span class="info"><img class="picto" src="img/pictos/horloge.png" alt="">Réponse rapide</span>
+      </div>
+    </section>
+
+    <section id="cv">
+      <h2><img class="picto" src="img/pictos/cv.png" alt="">Mon CV</h2>
+      <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE.pdf" title="CV de Lisa Larive"></iframe>
+      <div class="boutons">
+        <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger mon CV</a>
+        <a href="cv/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
+      </div>
+    </section>
+
+    <section id="formation">
+      <h2><img class="picto" src="img/pictos/formation.png" alt="">Formation</h2>
+      <div class="ligne-parcours">
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/sorbonne.svg" alt="">Sorbonne Université · Licence Informatique</h3><span>Depuis 2023</span></div>
+          <ul class="details">
+            <li><strong>L3 (en cours)</strong> · Statistiques · Bases de données · Réseaux · Systèmes · Anglais</li>
+            <li><strong>L2</strong> · Algorithmique · Bases de données · Web · Mathématiques discrètes · Logique · Java · OCaml · C avancé · Architecture des ordinateurs (MIPS)</li>
+            <li><strong>L1</strong> · Portail Sciences formelles, mathématiques-informatique · Science des données (régression, clustering, classification) · Biostatistiques (R) · Mathématiques · Python · C</li>
+          </ul>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/simone-veil.jpg" alt="">Lycée Simone Veil · Noisiel</h3><span>2020-2023</span></div>
+          <ul class="details">
+            <li><strong>Seconde générale et technologique</strong> · Option Technologie et Sciences de l'ingénieur</li>
+            <li><strong>Première</strong> · Mathématiques · Numérique et sciences informatiques (NSI) · Sciences de l'ingénieur</li>
+            <li><strong>Terminale</strong> · Mathématiques · NSI · Option mathématiques expertes</li>
+            <li><strong>Baccalauréat général, mention Très Bien</strong> · 20/20 en NSI · 15/20 en mathématiques</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="tutorat" class="long">
+      <h2><img class="picto" src="img/pictos/qui-je-suis.png" alt="">Tutorat</h2>
+      <article class="carte">
+        <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/cordees.png" alt=""><img class="logo-ecole" src="img/logos/ponts.png" alt="">Cordées de la Réussite · École des Ponts et Chaussées</h3><span>2021-2023</span></div>
+        <p>Élève tutorée pendant deux ans par des étudiants-ingénieurs de l'École des Ponts et Chaussées, dans le cadre des Cordées de la Réussite avec le lycée Simone Veil.</p>
+        <p class="long">Au-delà des mathématiques et de la vulgarisation scientifique, j'y ai codé, avec un étudiant de l'école, ma toute première intelligence artificielle, un modèle à deux neurones.</p>
+        <p class="long">Une expérience fondatrice, grandement portée par le mentorat de Colin Laurent.</p>
+      </article>
+    </section>
+
+    <section id="projets">
+      <h2><img class="picto" src="img/pictos/projets.png" alt="">Projets universitaires et personnels</h2>
+      <div class="defile-projets">
+      <div class="grille-projets">
+        <article class="carte projet">
+          <a class="lien-image" href="https://larivelisa.dev/apiculture/frontend/index.html" target="_blank" rel="noopener"><img src="img/projets/api-culture.jpg" alt="Page d'accueil d'API-Culture" loading="lazy"></a>
+          <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-api-culture.png" alt="">API-Culture · Quiz de culture générale par IA</h3><span>2026 · 18,6/20</span></div>
+          <ul class="chiffres">
+            <li><strong data-cible="6">6</strong>thèmes</li>
+            <li><strong data-cible="27000">+ de 27 000</strong>questions</li>
+            <li><strong data-cible="1200">+ de 1 200</strong>pages Wikipédia</li>
+          </ul>
+          <ul class="fiche">
+            <li><img class="picto" src="img/pictos/contexte-binome.png" alt=""><strong>Contexte</strong> · UE LU2IN013 à Sorbonne Université, en binôme avec Eric Li. Les questions sont générées par l'API Gemini à partir de Wikipédia.</li>
+            <li><img class="picto" src="img/pictos/role.png" alt=""><strong>Rôle</strong> · Cheffe de projet. J'ai codé la partie JavaScript et réalisé la maquette Figma.</li>
+            <li class="long"><img class="picto" src="img/pictos/difficulte-solution.png" alt=""><strong>Difficulté</strong> · Le modèle Gemini était limité à 20 requêtes par jour, ce qui bloquait le jeu quand les questions étaient générées à chaque partie.</li>
+            <li class="long"><img class="picto" src="img/pictos/ce-que-j-ai-appris.png" alt=""><strong>Solution</strong> · Nous avons généré les questions à l'avance et les avons stockées dans SQLite, puis changé de modèle. Une partie démarre donc tout de suite, sans attendre Gemini.</li>
+          </ul>
+          <ul class="outils">
+            <li><img src="img/logos/python.png" alt="">Python</li>
+            <li><img src="img/logos/fastapi.png" alt="">FastAPI</li>
+            <li><img src="img/logos/sqlite.png" alt="">SQLite</li>
+            <li><img src="img/logos/javascript.png" alt="">JavaScript</li>
+            <li><img src="img/logos/gemini.png" alt="">Gemini</li>
+            <li><img src="img/logos/figma.png" alt="">Figma</li>
+            <li><img src="img/logos/docker.svg" alt="">Docker</li>
+          </ul>
+          <div class="liens">
+            <a href="https://larivelisa.dev/apiculture/frontend/index.html" target="_blank" rel="noopener" class="lien">Voir le projet</a>
+            <a href="https://github.com/lisalarive/apiculture" target="_blank" rel="noopener" class="lien">Voir sur GitHub</a>
+          </div>
+        </article>
+        <div class="pile">
+          <article class="carte projet">
+            <img src="img/projets/first-row.jpg" alt="Tableau de bord de First Row sur GoPaaS" loading="lazy">
+            <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-first-row.png" alt="">First Row · Dashboard de concerts</h3><span>2026 · Stage NIDS</span></div>
+            <ul class="fiche">
+              <li><img class="picto" src="img/pictos/contexte-stage.png" alt=""><strong>Contexte</strong> · Stage chez NIDS Consulting, en août 2026</li>
+              <li><img class="picto" src="img/pictos/role.png" alt=""><strong>Rôle</strong> · J'ai transformé mon tableau Excel de concerts en application sur GoPaaS, avec des dashboards de dépenses et de statistiques.</li>
+            </ul>
+            <ul class="outils">
+              <li><img src="img/logos/gopaas.png" alt="">GoPaaS</li>
+              <li>Cahier des charges</li>
+              <li>Modèle de données</li>
+            </ul>
+          </article>
+          <article class="carte projet">
+            <video src="img/projets/robot-je01.mp4" poster="img/projets/robot-je01.webp" controls muted playsinline preload="none" aria-label="Le robot JE-01 suit une ligne noire au sol"></video>
+            <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-robot.png" alt="">JE-01 · Robot suiveur de ligne</h3><span>2022 · Équipe</span></div>
+            <ul class="fiche">
+              <li><img class="picto" src="img/pictos/contexte-trinome.png" alt=""><strong>Contexte</strong> · Projet de Sciences de l'ingénieur en première, réalisé en 12 heures avec Maxim Lambourg et Valentin Mazurier</li>
+              <li><img class="picto" src="img/pictos/role.png" alt=""><strong>Rôle</strong> · J'ai programmé le robot pour qu'il lise ses capteurs et pilote ses servomoteurs afin de suivre la ligne.</li>
+            </ul>
+            <ul class="outils">
+              <li><img src="img/logos/arduino.svg" alt="">Arduino</li>
+              <li>Capteurs</li>
+              <li>Servomoteurs</li>
+            </ul>
+          </article>
+        </div>
+        <article class="carte projet">
+          <img class="schema" src="img/projets/ufo-catcher.png" alt="Schéma du projet UFO-CATCHER : Raspberry Pi, joystick, bouton, écran LCD RGB, écran et sortie son" loading="lazy">
+          <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-ufo-catcher.png" alt="">UFO-CATCHER · Jeu d'arcade</h3><span>2023 · Trinôme</span></div>
+          <ul class="fiche">
+            <li><img class="picto" src="img/pictos/contexte-trinome.png" alt=""><strong>Contexte</strong> · Projet de L1, en trinôme avec Joelly Huin et Sylvie Zhang</li>
+            <li><img class="picto" src="img/pictos/role.png" alt=""><strong>Rôle</strong> · Cheffe de projet. J'ai réparti les tâches et guidé l'équipe. J'ai codé la pince en Pygame, relié la base SQLite3 à Python, et mon interface Figma a été retenue pour le site.</li>
+            <li class="long"><img class="picto" src="img/pictos/difficulte-solution.png" alt=""><strong>Difficulté</strong> · L'écran LCD Grove ne fonctionnait pas, et nous ne savions pas brancher le joystick sur le Raspberry Pi.</li>
+            <li class="long"><img class="picto" src="img/pictos/ce-que-j-ai-appris.png" alt=""><strong>Solution</strong> · Avec notre professeur, nous avons compris que l'écran avait besoin de 5 volts et que le Raspberry Pi n'en fournissait que 3. Un étudiant de l'association ALIAS nous a aidés à installer la librairie du joystick.</li>
+          </ul>
+          <ul class="outils">
+            <li><img src="img/logos/python.png" alt="">Python</li>
+            <li>Pygame</li>
+            <li><img src="img/logos/flask.png" alt="">Flask</li>
+            <li><img src="img/logos/sqlite.png" alt="">SQLite3</li>
+            <li><img src="img/logos/raspberry-pi.png" alt="">Raspberry Pi</li>
+            <li><img src="img/logos/figma.png" alt="">Figma</li>
+          </ul>
+          <div class="liens">
+            <a href="https://github.com/lisalarive/ufo-catcher" target="_blank" rel="noopener" class="lien">Voir sur GitHub</a>
+          </div>
+        </article>
+        <article class="carte projet">
+          <img class="schema" src="img/projets/eco-sys-courbe.webp" alt="Courbe des populations de proies et de prédateurs au fil des itérations de la simulation" loading="lazy">
+          <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-eco-sys.png" alt="">Éco-sys · Simulation proies-prédateurs</h3><span>2024 · Binôme</span></div>
+          <ul class="fiche">
+            <li><img class="picto" src="img/pictos/contexte-binome.png" alt=""><strong>Contexte</strong> · Projet universitaire, en binôme avec Emilio Morales Herrera</li>
+            <li><img class="picto" src="img/pictos/role.png" alt=""><strong>Projet</strong> · Simulation en C d'un monde de 20 × 50 cases où les proies et les prédateurs se déplacent, se reproduisent et se chassent, pendant que l'herbe repousse.</li>
+            <li><img class="picto" src="img/pictos/objectif.png" alt=""><strong>Résultat</strong> · Le nombre de proies et de prédateurs est enregistré à chaque tour, puis tracé en courbe avec gnuplot.</li>
+            <li><img class="picto" src="img/pictos/difficulte-solution.png" alt=""><strong>Fiabilité</strong> · Deux programmes de tests pour les listes chaînées d'animaux, et une mémoire vérifiée avec Valgrind.</li>
+          </ul>
+          <ul class="outils">
+            <li><img src="img/logos/c.png" alt="">C</li>
+            <li>Valgrind</li>
+            <li>Makefile</li>
+            <li>gnuplot</li>
+          </ul>
+          <div class="liens">
+            <a href="https://github.com/lisalarive/Simulation_Proies_Predateurs" target="_blank" rel="noopener" class="lien">Voir sur GitHub</a>
+          </div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2><img class="picto" src="img/pictos/certification.png" alt="">Certifications</h2>
+      <article class="carte">
+        <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/inria.jpg" alt="">« L'Intelligence Artificielle… avec intelligence ! » · Inria</h3><span>FUN MOOC</span></div>
+        <a href="https://openbadgepassport.com/app/badge/info/654874" target="_blank" rel="noopener" class="lien">Voir le badge</a>
+      </article>
+      <article class="carte">
+        <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/bafa.png" alt="">BAFA · Brevet d'aptitude aux fonctions d'animateur</h3><span>Obtenu en 2024</span></div>
+        <p class="long">Le BAFA se passe en trois étapes, et j'ai choisi d'approfondir la gestion des conflits.</p>
+        <details class="plus">
+        <summary>En savoir plus</summary>
+        <ol class="etapes">
+          <li><img class="logo-ecole" src="img/logos/ligue-enseignement.png" alt=""><strong>Formation générale</strong><em>La Ligue de l'enseignement Île-de-France · Avril 2023</em><span>Élaboration et direction de grands jeux d'animation, initiation du groupe à la Communication Non Violente</span></li>
+          <li><img class="logo-ecole" src="img/logos/collegien.svg" alt=""><strong>Stage pratique</strong><em>Animatrice stagiaire en centre de loisirs à Collégien · Juillet 2023, 14 jours</em><span>Conception et encadrement d'activités manuelles et de grands jeux en extérieur, sécurité du groupe, sorties et vie quotidienne</span></li>
+          <li><img class="logo-ecole" src="img/logos/ifac.png" alt=""><strong>Approfondissement</strong><em>IFAC · Avril 2024</em><span>Gestion des conflits, accueil de loisirs, périscolaire et jeux coopératifs</span></li>
+        </ol>
+        </details>
+      </article>
+    </section>
+
+    <section id="competences" class="sombre">
+      <h2><img class="picto" src="img/pictos/competences.png" alt="">Compétences techniques</h2>
+      <ul class="tuiles">
+        <li><img src="img/logos/python.png" alt=""><span class="nom">Python</span></li>
+        <li><img src="img/logos/numpy.png" alt=""><span class="nom">NumPy</span></li>
+        <li><img src="img/logos/pandas.png" alt=""><span class="nom">Pandas</span></li>
+        <li><img src="img/logos/sqlite.png" alt=""><span class="nom">SQL</span></li>
+        <li><img src="img/logos/gemini.png" alt=""><span class="nom">IA générative (API Gemini)</span></li>
+        <li><img src="img/logos/c.png" alt=""><span class="nom">C</span></li>
+        <li><img src="img/logos/javascript.png" alt=""><span class="nom">JavaScript</span></li>
+        <li><img src="img/logos/html.png" alt=""><span class="nom">HTML/CSS</span></li>
+        <li><img src="img/logos/fastapi.png" alt=""><span class="nom">FastAPI</span></li>
+        <li><img src="img/logos/git.png" alt=""><span class="nom">Git</span></li>
+        <li><img src="img/logos/github.png" alt=""><span class="nom">GitHub</span></li>
+        <li><img src="img/logos/linux.png" alt=""><span class="nom">Linux</span></li>
+        <li><img src="img/logos/raspberry-pi.png" alt=""><span class="nom">Raspberry Pi</span></li>
+        <li><img src="img/logos/figma.png" alt=""><span class="nom">Figma</span></li>
+      </ul>
+      <h3 class="groupe">Autres langages et outils</h3>
+      <ul class="outils">
+        <li><img src="img/logos/r.png" alt="">R</li>
+        <li><img src="img/logos/flask.png" alt="">Flask</li>
+        <li><img src="img/logos/java.png" alt="">Notions de Java</li>
+        <li><img src="img/logos/bash.png" alt="">Notions de Bash</li>
+        <li>Notions de MIPS</li>
+      </ul>
+      <h3 class="groupe">Méthodes</h3>
+      <ul class="outils">
+        <li>Conception de bases de données</li>
+        <li>Gestion de projet</li>
+        <li>Cycle en V</li>
+      </ul>
+      <h3 class="groupe">Environnement de travail</h3>
+      <ul class="outils">
+        <li><img src="img/logos/vscode.png" alt="">VS Code</li>
+        <li><img src="img/logos/linux.png" alt="">Linux</li>
+        <li><img src="img/logos/windows.png" alt="">Windows</li>
+      </ul>
+      <h2><img class="picto" src="img/pictos/soft-skills.png" alt="">Soft skills</h2>
+      <ul class="pilules">
+        <li>Résolution créative de problèmes</li>
+        <li>Force de proposition</li>
+        <li>Esprit critique</li>
+        <li>Rigueur</li>
+        <li>Précision</li>
+        <li>Anticipation</li>
+        <li>Communication Non Violente<small>Atelier pratique à la Fabrique citoyenne de Collégien</small></li>
+      </ul>
+    </section>
+
+    <section id="experiences">
+      <canvas class="points" aria-hidden="true"></canvas>
+      <h2><img class="picto" src="img/pictos/experience.png" alt="">Expériences professionnelles</h2>
+      <div class="ligne-parcours">
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/nids.png" alt="">Stage en développement low-code · NIDS Consulting, Lognes</h3><span>Août 2026 · 2 sem.</span></div>
+          <p class="long">NIDS Consulting développe GoPaaS, une plateforme no-code qui s'appuie sur l'IA, avec une équipe en méthode agile. Tuteur de stage, Jonathan Rungen.</p>
+          <p class="long">J'y ai paramétré un CRM et une application de location de véhicules, automatisé des processus et créé des modèles HTML/CSS pour générer des contrats en PDF. J'ai aussi transformé mon tableau Excel de concerts en application (First Row), et interviewé le fondateur, Marvin Gooriah, et le développeur Antoine Léger sur leur métier.</p>
+          <ul class="outils">
+            <li>GoPaaS</li>
+            <li>Workflows</li>
+            <li><img src="img/competences/ia-generative.png" alt="">Agents</li>
+            <li>RAG</li>
+            <li>Webhooks</li>
+            <li><img src="img/logos/javascript.png" alt="">JavaScript</li>
+            <li><img src="img/logos/html.png" alt="">HTML/CSS</li>
+          </ul>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/earl-of-sandwich.jpg" alt="">Hôtesse de caisse · Earl of Sandwich, Disney Village</h3><span>Étés 2024 et 2025 · 5 mois</span></div>
+          <p class="long">Relation client en anglais avec une clientèle internationale.</p>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/collegien.svg" alt="">Distribution du courrier municipal · Mairie de Collégien</h3><span>2022 et 2023</span></div>
+          <p class="long">Missions ponctuelles, à 5 reprises, de distribution du bulletin municipal et des documents d'information de la mairie.</p>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/gehealthcare.png" alt="">Stage d'observation de 3e · GE HealthCare, Buc</h3><span>Décembre 2019 · 1 sem.</span></div>
+          <p class="long">Découverte de la R&amp;D et de l'IA appliquées à l'imagerie médicale (mammographe, IRM).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="engagements">
+      <canvas class="reseau" aria-hidden="true"></canvas>
+      <h2><img class="picto" src="img/pictos/equipe.png" alt="">Bénévolat et engagements</h2>
+      <article class="carte">
+        <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/adopt-ai.png" alt="">Bénévole · Adopt AI, Grand Palais</h3><span>4 décembre 2026</span></div>
+        <p class="long">Accompagnement des speakers de la masterclass, conférences sur l'IA et échanges avec des entreprises, notamment de l'IA en santé.</p>
+      </article>
+      <article class="carte">
+        <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/ellesbougent.svg" alt="">Elles bougent</h3><span>Depuis 2022</span></div>
+        <p class="long">L'association fait découvrir les métiers d'ingénieure aux filles.</p>
+        <p class="long"><strong>3 décembre 2026</strong> · Elles bougent pour l'orientation, intervention en visio devant plus de 900 collégiennes pour présenter mon parcours d'étudiante en informatique.</p>
+      </article>
+    </section>
+
+    <section id="interets" class="long">
+      <h2><img class="picto" src="img/pictos/interets.png" alt="">Intérêts</h2>
+      <p class="avec-logo"><img class="logo-ecole" src="img/logos/ellesbougent.svg" alt="">Des rencontres avec des ingénieures et des entreprises, grâce à Elles bougent.</p>
+      <div class="ligne-parcours">
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/esiee.png" alt="">Table ronde « Et si ingénieur s'écrivait avec un E » · ESIEE Paris</h3><span>2022</span></div>
+          <p>J'ai écouté des femmes ingénieures raconter leur parcours, ce qui m'a encore plus donné envie de le devenir.</p>
+        </article>
+        <article class="carte">
+          <div class="carte-entete"><h3><img class="logo-ecole logo-noir" src="img/logos/mondial-auto.jpg" alt="">Mondial de l'Auto · Paris</h3><span>Octobre 2026</span></div>
+          <p>Rencontres avec des entreprises, dont Capgemini et TotalEnergies.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="langues">
+      <h2><img class="picto" src="img/pictos/langue.png" alt="">Langues</h2>
+      <ul class="pilules">
+        <li><strong>Français</strong> · Langue maternelle</li>
+        <li><strong>Anglais</strong> · B2</li>
+        <li><strong>Espagnol</strong> · B1</li>
+      </ul>
+    </section>
+
+    <section id="passions" class="long">
+      <h2><img class="picto" src="img/pictos/coeur.png" alt="">Passions</h2>
+      <ul class="pilules">
+        <li>Musique</li>
+        <li>Chant</li>
+        <li>Méditation<small>avec Headspace</small></li>
+        <li>Natation<small>une fois par semaine</small></li>
+        <li>Veille IA et data<small>en autoformation</small></li>
+      </ul>
+    </section>
+
   </main>
 
+  <footer class="pied">
+    <div class="pied-colonnes">
+      <div>
+        <img class="pied-logo" src="img/logo_lisa_nuit.png" alt="Lisa Larive" width="256" height="120">
+        <p>L3 Informatique · Sorbonne Université, orientée data et intelligence artificielle.</p>
+        <p class="pied-titre">Me contacter</p>
+        <div class="reseaux">
+          <a href="https://www.linkedin.com/in/lisa-larive" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://github.com/lisalarive" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+          <a href="mailto:lisa.larive.22@gmail.com" aria-label="Mail" title="Mail"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <p class="pied-titre">Navigation</p>
+        <a href="#haut">Accueil</a>
+        <a href="#formation">Formation</a>
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#interets">Intérêts</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <p class="pied-titre">Projets</p>
+        <a href="https://larivelisa.dev/apiculture/frontend/index.html" target="_blank" rel="noopener">API-Culture</a>
+        <a href="#projets">First Row</a>
+        <a href="https://github.com/lisalarive/Simulation_Proies_Predateurs" target="_blank" rel="noopener">Éco-sys</a>
+        <a href="https://github.com/lisalarive/ufo-catcher" target="_blank" rel="noopener">UFO-CATCHER</a>
+        <a href="#projets">JE-01</a>
+      </div>
+      <div>
+        <p class="pied-titre">Ressources</p>
+        <a href="cv/CV_Lisa_LARIVE.pdf" download>Télécharger mon CV</a>
+        <button class="bascule-recruteur"><span>Mode recruteur</span></button>
+        <button class="bascule-theme"><span>Mode nuit</span></button>
+        <button class="bascule-langue" lang="en"><span>English</span></button>
+        <p class="pied-titre">Informations</p>
+        <a href="mentions-legales/">Mentions légales</a>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <p>© 2026 Lisa Larive · Tous droits réservés</p>
+      <a href="#haut">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <a href="cv/CV_Lisa_LARIVE.pdf" download class="cv-flottant" title="Télécharger mon CV"><img class="picto" src="img/pictos/telecharger-cv.png" alt=""><span>Mon CV</span></a>
+  <a href="#haut" class="remonter" aria-label="Remonter en haut" title="Remonter en haut">↑</a>
+
+  <script src="js/anglais.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
