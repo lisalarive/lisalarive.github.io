@@ -134,10 +134,12 @@ majBoutons();
 const logo = document.querySelector('.logo img');
 const animations = {};
 ['', '_nuit'].forEach(v => fetch('img/logo_lisa_anim' + v + '.webp').then(r => r.blob()).then(b => animations[v] = b));
-logo.onmouseenter = () => {
+const jouerLogo = () => {
   const anim = animations[racine.classList.contains('nuit') ? '_nuit' : ''];
   if (anim && !calme()) logo.src = URL.createObjectURL(anim);
 };
+logo.addEventListener('mouseenter', jouerLogo);
+logo.addEventListener('touchstart', jouerLogo, { passive: true });
 
 const titre = document.querySelector('.ecriture');
 if (!calme()) {
@@ -162,6 +164,7 @@ const chiffres = new IntersectionObserver(entrees => entrees.forEach(e => {
   if (calme()) return;
   const n = e.target.firstChild;
   const fin = n.nodeValue;
+  const avant = fin.slice(0, fin.search(/\d/));
   const cible = +e.target.dataset.cible;
   const decimales = (e.target.dataset.cible.split('.')[1] || '').length;
   const suite = e.target.dataset.suite || '';
@@ -169,7 +172,7 @@ const chiffres = new IntersectionObserver(entrees => entrees.forEach(e => {
   const pas = maintenant => {
     const avance = Math.min(1, (maintenant - debut) / 1500);
     const valeur = cible * (1 - Math.pow(1 - avance, 3));
-    n.nodeValue = avance < 1 ? valeur.toLocaleString(anglaisActif() ? 'en' : 'fr', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }) + suite : fin;
+    n.nodeValue = avance < 1 ? avant + valeur.toLocaleString(anglaisActif() ? 'en' : 'fr', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }) + suite : fin;
     if (avance < 1) requestAnimationFrame(pas);
   };
   requestAnimationFrame(pas);
@@ -195,6 +198,7 @@ accueil.addEventListener('mouseleave', () => {
 const barre = document.querySelector('.progression span');
 const sections = [...document.querySelectorAll('main section[id]')];
 const liens = document.querySelectorAll('.panneau a[href^="#"]');
+const barreApp = document.querySelectorAll('.barre-app a');
 const lignes = document.querySelectorAll('.ligne-parcours');
 const zone = document.querySelector('.defile-projets');
 const piste = document.querySelector('.grille-projets');
@@ -251,6 +255,7 @@ function defilement() {
     if (s.offsetParent && s.getBoundingClientRect().top < innerHeight / 3) actif = s.id;
   });
   liens.forEach(l => l.classList.toggle('actif', l.getAttribute('href') === '#' + actif));
+  barreApp.forEach(l => l.classList.toggle('actif', l.dataset.groupe.split(' ').includes(actif)));
 
   lignes.forEach(l => {
     const r = l.getBoundingClientRect();
@@ -404,14 +409,6 @@ function lancerReseau(section, jour, nuit) {
 }
 
 lancerReseau(document.querySelector('#engagements'), '#6183B2', '#429FE3');
-lancerReseau(document.querySelector('#interets'), '#dd0165', '#f07ab0');
-
-const certifs = document.querySelector('#certifications');
-certifs.addEventListener('pointermove', e => {
-  const zone = certifs.getBoundingClientRect();
-  certifs.style.setProperty('--x', e.clientX - zone.left + 'px');
-  certifs.style.setProperty('--y', e.clientY - zone.top + 'px');
-});
 
 function lancerToile(section, classe, dessiner) {
   const toile = section.querySelector(classe);
@@ -446,6 +443,36 @@ function lancerToile(section, classe, dessiner) {
   placer();
   requestAnimationFrame(boucle);
 }
+
+const paillettes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), phase: Math.random() * 6.3, taille: 0.8 + Math.random() * 1.6, dx: 0, dy: 0 }));
+
+lancerToile(document.querySelector('#certifications'), '.paillettes', (p, l, h, t, souris) => {
+  p.fillStyle = racine.classList.contains('nuit') ? '#e6ecf3' : '#8c9aae';
+  for (const s of paillettes) {
+    const x = s.x * l + s.dx;
+    const y = s.y * h + s.dy;
+    const d = Math.hypot(x - souris.x, y - souris.y);
+    const proche = d < 150 ? 1 - d / 150 : 0;
+    if (t) {
+      s.dx += (Math.cos(t / 400 + s.phase) * 14 * proche - s.dx) * 0.08;
+      s.dy += (Math.sin(t / 500 + s.phase) * 14 * proche - s.dy) * 0.08;
+    }
+    const r = s.taille * (1 + proche * 1.5);
+    p.globalAlpha = Math.min(1, 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t / 700 + s.phase)) + proche * 0.6);
+    p.beginPath();
+    p.moveTo(x, y - r * 2);
+    p.lineTo(x + r * 0.5, y);
+    p.lineTo(x, y + r * 2);
+    p.lineTo(x - r * 0.5, y);
+    p.closePath();
+    p.moveTo(x - r * 2, y);
+    p.lineTo(x, y + r * 0.5);
+    p.lineTo(x + r * 2, y);
+    p.lineTo(x, y - r * 0.5);
+    p.closePath();
+    p.fill();
+  }
+});
 
 lancerToile(document.querySelector('#langues'), '.ondes', (p, l, h, t, souris) => {
   p.lineWidth = 1.5;
@@ -526,6 +553,50 @@ lancerToile(document.querySelector('#tutorat'), '.symboles', (p, l, h, t, souris
     p.globalAlpha = 0.28 + proche * 0.5;
     p.font = `600 ${g.taille * (1 + proche * 0.6)}px system-ui, sans-serif`;
     p.fillText(g.s, x, y);
+  }
+});
+
+const oiseaux = Array.from({ length: 12 }, (_, n) => ({ phase: n * 1.7, taille: 7 + (n % 3) * 3, vitesse: 0.25 + (n % 4) * 0.07, vx: 0.3, vy: 0, aile: n }));
+
+lancerToile(document.querySelector('#interets'), '.oiseaux', (p, l, h, t, souris) => {
+  p.strokeStyle = racine.classList.contains('nuit') ? '#f07ab0' : '#dd0165';
+  p.lineWidth = 1.6;
+  p.lineCap = 'round';
+  p.globalAlpha = 0.4;
+  for (const o of oiseaux) {
+    if (o.x === undefined) {
+      o.x = Math.random() * l;
+      o.y = Math.random() * h;
+    }
+    if (t) {
+      const dx = o.x - souris.x;
+      const dy = o.y - souris.y;
+      const d = Math.hypot(dx, dy) || 1;
+      if (d < 120) {
+        o.vx += dx / d * (120 - d) * 0.0012;
+        o.vy += dy / d * (120 - d) * 0.0012;
+      }
+      o.vx += (o.vitesse - o.vx) * 0.04;
+      o.vy += (Math.sin(t / 1300 + o.phase) * 0.25 - o.vy) * 0.04;
+      o.x += o.vx;
+      o.y += o.vy;
+      if (o.x > l + 20) o.x = -20;
+      if (o.x < -20) o.x = l + 20;
+      if (o.y > h + 20) o.y = -20;
+      if (o.y < -20) o.y = h + 20;
+      o.aile += 0.04 + Math.hypot(o.vx, o.vy) * 0.03;
+    }
+    const s = o.taille;
+    const a = Math.sin(o.aile) * s * 0.25 - s * 0.1;
+    p.save();
+    p.translate(o.x, o.y);
+    p.rotate(Math.max(-0.4, Math.min(0.4, o.vy * 0.5)));
+    p.beginPath();
+    p.moveTo(-s, a);
+    p.quadraticCurveTo(-s * 0.55, -s * 0.6, 0, 0);
+    p.quadraticCurveTo(s * 0.55, -s * 0.6, s, a);
+    p.stroke();
+    p.restore();
   }
 });
 
@@ -705,30 +776,3 @@ window.addEventListener('resize', lancerEspace);
 lancerEspace();
 animerEspace();
 
-const choixCv = document.createElement('div');
-choixCv.className = 'choix-cv';
-choixCv.hidden = true;
-document.body.append(choixCv);
-
-document.addEventListener('click', e => {
-  if (e.target.closest('.choix-cv')) {
-    choixCv.hidden = true;
-    return;
-  }
-  const lien = e.target.closest('a[download][href*="CV_Lisa_LARIVE"]');
-  if (!lien || lien.closest('.un-cv')) {
-    choixCv.hidden = true;
-    return;
-  }
-  e.preventDefault();
-  const en = anglaisActif() ? '_EN' : '';
-  choixCv.innerHTML = `<a href="cv/CV_Lisa_LARIVE${en}.pdf" download><strong>${t('Version graphique')}</strong><span>${t('Mise en page soignée, pour une lecture humaine')}</span></a><a href="cv/CV_Lisa_LARIVE_ATS${en}.pdf" download><strong>${t('Version ATS')}</strong><span>${t('Une colonne, lisible par les logiciels de recrutement')}</span></a>`;
-  choixCv.hidden = false;
-  const zone = lien.getBoundingClientRect();
-  const haut = zone.bottom + 8 + choixCv.offsetHeight > innerHeight ? zone.top - 8 - choixCv.offsetHeight : zone.bottom + 8;
-  choixCv.style.top = haut + scrollY + 'px';
-  choixCv.style.left = Math.max(8, Math.min(zone.left, innerWidth - choixCv.offsetWidth - 8)) + 'px';
-  choixCv.querySelector('a').focus({ preventScroll: true });
-});
-
-addEventListener('keydown', e => { if (e.key === 'Escape') choixCv.hidden = true; });

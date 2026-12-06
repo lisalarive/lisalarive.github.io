@@ -153,25 +153,10 @@
 
     <section id="cv">
       <h2><img class="picto" src="img/pictos/cv.png" alt="">Mon CV</h2>
-      <div class="deux-cv">
-        <div class="un-cv">
-          <h3>Version graphique</h3>
-          <p class="sous-cv">Mise en page soignée, pour une lecture humaine</p>
-          <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE.pdf" title="CV de Lisa Larive, version graphique" loading="lazy"></iframe>
-          <div class="boutons">
-            <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger</a>
-            <a href="cv/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
-          </div>
-        </div>
-        <div class="un-cv">
-          <h3>Version ATS</h3>
-          <p class="sous-cv">Une colonne, lisible par les logiciels de recrutement</p>
-          <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE_ATS.pdf" title="CV de Lisa Larive, version ATS" loading="lazy"></iframe>
-          <div class="boutons">
-            <a href="cv/CV_Lisa_LARIVE_ATS.pdf" download class="bouton">Télécharger</a>
-            <a href="cv/ats/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
-          </div>
-        </div>
+      <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE.pdf" title="CV de Lisa Larive" loading="lazy"></iframe>
+      <div class="boutons">
+        <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger</a>
+        <a href="cv/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
       </div>
     </section>
 
@@ -316,6 +301,7 @@
     </section>
 
     <section id="certifications">
+      <canvas class="paillettes" aria-hidden="true"></canvas>
       <h2><img class="picto" src="img/pictos/certification.png" alt="">Certifications</h2>
       <article class="carte">
         <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/inria.jpg" alt="">« L'Intelligence Artificielle… avec intelligence ! » · Inria</h3><span>FUN MOOC</span></div>
@@ -337,7 +323,7 @@
 
     <section id="competences" class="sombre">
       <h2><img class="picto" src="img/pictos/competences.png" alt="">Compétences techniques</h2>
-      <ul class="tuiles">
+      <ul class="tuiles bulles">
         <li data-techno="Python"><img src="img/logos/python.png" alt=""><span class="nom">Python</span></li>
         <li data-techno="NumPy"><img src="img/logos/numpy.png" alt=""><span class="nom">NumPy</span></li>
         <li data-techno="Pandas"><img src="img/logos/pandas.png" alt=""><span class="nom">Pandas</span></li>
@@ -438,7 +424,7 @@
     </section>
 
     <section id="interets" class="long">
-      <canvas class="reseau" aria-hidden="true"></canvas>
+      <canvas class="oiseaux" aria-hidden="true"></canvas>
       <h2><img class="picto" src="img/pictos/interets.png" alt="">Intérêts</h2>
       <p class="avec-logo"><img class="logo-ecole" src="img/logos/ellesbougent.svg" alt="">Des rencontres avec des ingénieures et des entreprises, grâce à Elles bougent.</p>
       <div class="ligne-parcours">
@@ -529,6 +515,13 @@
   </footer>
 
   <a href="cv/CV_Lisa_LARIVE.pdf" download class="cv-flottant" title="Télécharger mon CV"><img class="picto" src="img/pictos/telecharger-cv.png" alt=""><span>Mon CV</span></a>
+  <nav class="barre-app" aria-label="Navigation rapide">
+    <a href="#haut" data-groupe=" stage contact"><img class="picto" src="img/pictos/accueil.png" alt=""><span>Accueil</span></a>
+    <a href="#formation" data-groupe="formation tutorat experiences"><img class="picto" src="img/pictos/formation.png" alt=""><span>Parcours</span></a>
+    <a href="#projets" data-groupe="projets certifications competences langues"><img class="picto" src="img/pictos/projets.png" alt=""><span>Projets</span></a>
+    <a href="#engagements" data-groupe="engagements interets passions"><img class="picto" src="img/pictos/equipe.png" alt=""><span>Engagements</span></a>
+    <a href="#cv" data-groupe="cv"><img class="picto" src="img/pictos/cv.png" alt=""><span>CV</span></a>
+  </nav>
   <a href="#haut" class="remonter" aria-label="Remonter en haut" title="Remonter en haut">↑</a>
 
   <script src="js/anglais.js"></script>

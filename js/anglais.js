@@ -27,6 +27,7 @@ const anglais = {
   "Fermer le menu": "Close the menu",
   "Moi": "About me",
   "Accueil": "Home",
+  "Engagements": "Volunteering",
   "Recherche de stage": "Internship search",
   "Mon CV": "My CV",
   "Parcours": "Background",
