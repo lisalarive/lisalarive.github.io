@@ -677,3 +677,31 @@ bulles.forEach(b => b.li.addEventListener('pointerdown', e => {
 window.addEventListener('resize', lancerEspace);
 lancerEspace();
 animerEspace();
+
+const choixCv = document.createElement('div');
+choixCv.className = 'choix-cv';
+choixCv.hidden = true;
+document.body.append(choixCv);
+
+document.addEventListener('click', e => {
+  if (e.target.closest('.choix-cv')) {
+    choixCv.hidden = true;
+    return;
+  }
+  const lien = e.target.closest('a[download][href*="CV_Lisa_LARIVE"]');
+  if (!lien) {
+    choixCv.hidden = true;
+    return;
+  }
+  e.preventDefault();
+  const en = anglaisActif() ? '_EN' : '';
+  choixCv.innerHTML = `<a href="cv/CV_Lisa_LARIVE${en}.pdf" download><strong>${t('Version graphique')}</strong><span>${t('Mise en page soignée, pour une lecture humaine')}</span></a><a href="cv/CV_Lisa_LARIVE_ATS${en}.pdf" download><strong>${t('Version ATS')}</strong><span>${t('Une colonne, lisible par les logiciels de recrutement')}</span></a>`;
+  choixCv.hidden = false;
+  const zone = lien.getBoundingClientRect();
+  const haut = zone.bottom + 8 + choixCv.offsetHeight > innerHeight ? zone.top - 8 - choixCv.offsetHeight : zone.bottom + 8;
+  choixCv.style.top = haut + scrollY + 'px';
+  choixCv.style.left = Math.max(8, Math.min(zone.left, innerWidth - choixCv.offsetWidth - 8)) + 'px';
+  choixCv.querySelector('a').focus({ preventScroll: true });
+});
+
+addEventListener('keydown', e => { if (e.key === 'Escape') choixCv.hidden = true; });

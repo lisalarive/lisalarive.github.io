@@ -1889,3 +1889,71 @@ main .projet.apparait.visible:hover {
 }
 
 .logo-ecole.logo-rockcorps { width: 96px; max-width: none; object-fit: cover; object-position: center; padding: 0 4px; }
+
+.choix-cv { position: absolute; z-index: 60; display: flex; flex-direction: column; gap: 4px; width: max-content; max-width: 300px; padding: 8px; border-radius: 14px; background: var(--carte); border: 1px solid var(--bordure); box-shadow: 0 12px 32px rgba(31, 47, 74, 0.25); animation: apparaitre 0.2s ease-out; }
+.choix-cv[hidden] { display: none; }
+.choix-cv a { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-radius: 10px; color: var(--texte); text-decoration: none; }
+.choix-cv a:hover, .choix-cv a:focus-visible { background: rgba(66, 159, 227, 0.14); }
+.choix-cv strong { color: var(--titre); }
+.choix-cv span { font-size: 0.85rem; color: var(--texte-doux); }
+
+.recruteur .cadre-photo::before { animation: none; }
+@media (max-width: 700px) { .chiffres { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-height: 680px) {
+  .panneau { gap: 6px; }
+  .panneau a, .panneau .groupe button { padding: 1px 0; font-size: 0.88rem; }
+  .groupe-titre { margin-bottom: 2px; }
+}
+
+.mots-defilent {
+  overflow: hidden;
+  border-top: 1px solid var(--bordure);
+  border-bottom: 1px solid var(--bordure);
+  background-color: var(--carte);
+  padding: 10px 0;
+  margin: 36px calc(50% - 50vw);
+}
+.piste-mots {
+  display: flex;
+  width: max-content;
+  animation: defiler-mots 80s linear infinite;
+}
+.mots-defilent:hover .piste-mots { animation-play-state: paused; }
+.piste-mots span {
+  font-weight: 600;
+  color: var(--texte-doux);
+  white-space: nowrap;
+}
+.piste-mots span::after {
+  content: "·";
+  margin: 0 18px;
+  color: var(--bleu-vif);
+}
+@keyframes defiler-mots { to { transform: translateX(-50%); } }
+.recruteur .mots-defilent { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piste-mots { animation: none; }
+}
+
+#certifications::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(66, 159, 227, 0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(66, 159, 227, 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), #000, transparent);
+  mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), #000, transparent);
+}
+#certifications::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle 160px at var(--x, -500px) var(--y, -500px), rgba(66, 159, 227, 0.18), transparent);
+}
+.recruteur #certifications::before, .recruteur #certifications::after { display: none; }
