@@ -123,7 +123,7 @@ document.querySelectorAll('.bascule-recruteur').forEach(b => b.onclick = () => {
   fermerAffichage();
   majBoutons();
   mesurerProjets();
-  lancerEspace();
+  dispatchEvent(new Event('resize'));
   window.scrollTo(0, 0);
   defilement();
 });
@@ -329,75 +329,157 @@ window.addEventListener('resize', placerPoints);
 placerPoints();
 dessinerPoints();
 
-const reseau = document.querySelector('.reseau');
-const crayon = reseau.getContext('2d');
-const curseur = { x: -1000, y: -1000 };
-let noeuds = [];
+function lancerReseau(section, jour, nuit) {
+  const reseau = section.querySelector('.reseau');
+  const crayon = reseau.getContext('2d');
+  const curseur = { x: -1000, y: -1000 };
+  let noeuds = [];
 
-function placerNoeuds() {
+  function placerNoeuds() {
+    const ratio = devicePixelRatio || 1;
+    reseau.width = reseau.offsetWidth * ratio;
+    reseau.height = reseau.offsetHeight * ratio;
+    crayon.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const nombre = Math.round(reseau.offsetWidth * reseau.offsetHeight / 14000);
+    noeuds = Array.from({ length: nombre }, () => ({
+      x: Math.random() * reseau.offsetWidth,
+      y: Math.random() * reseau.offsetHeight,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4
+    }));
+  }
+
+  function relier(a, b, distance, max) {
+    crayon.globalAlpha = (1 - distance / max) * 0.6;
+    crayon.beginPath();
+    crayon.moveTo(a.x, a.y);
+    crayon.lineTo(b.x, b.y);
+    crayon.stroke();
+  }
+
+  function dessinerReseau() {
+    const l = reseau.offsetWidth;
+    const h = reseau.offsetHeight;
+    const couleur = racine.classList.contains('nuit') ? nuit : jour;
+    crayon.clearRect(0, 0, l, h);
+    crayon.fillStyle = couleur;
+    crayon.strokeStyle = couleur;
+    crayon.lineWidth = 1;
+    noeuds.forEach((a, i) => {
+      if (!calme()) {
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > l) a.vx *= -1;
+        if (a.y < 0 || a.y > h) a.vy *= -1;
+      }
+      for (let j = i + 1; j < noeuds.length; j++) {
+        const d = Math.hypot(a.x - noeuds[j].x, a.y - noeuds[j].y);
+        if (d < 110) relier(a, noeuds[j], d, 110);
+      }
+      const d = Math.hypot(a.x - curseur.x, a.y - curseur.y);
+      if (d < 180) relier(a, curseur, d, 180);
+      crayon.globalAlpha = 0.7;
+      crayon.beginPath();
+      crayon.arc(a.x, a.y, 2.2, 0, Math.PI * 2);
+      crayon.fill();
+    });
+    crayon.globalAlpha = 1;
+    requestAnimationFrame(dessinerReseau);
+  }
+
+  section.addEventListener('pointermove', e => {
+    const zone = reseau.getBoundingClientRect();
+    curseur.x = e.clientX - zone.left;
+    curseur.y = e.clientY - zone.top;
+  });
+  section.addEventListener('pointerleave', () => {
+    curseur.x = -1000;
+    curseur.y = -1000;
+  });
+  window.addEventListener('resize', placerNoeuds);
+  placerNoeuds();
+  dessinerReseau();
+}
+
+lancerReseau(document.querySelector('#engagements'), '#6183B2', '#429FE3');
+lancerReseau(document.querySelector('#interets'), '#dd0165', '#f07ab0');
+
+const certifs = document.querySelector('#certifications');
+certifs.addEventListener('pointermove', e => {
+  const zone = certifs.getBoundingClientRect();
+  certifs.style.setProperty('--x', e.clientX - zone.left + 'px');
+  certifs.style.setProperty('--y', e.clientY - zone.top + 'px');
+});
+
+const passions = document.querySelector('#passions');
+const ciel = passions.querySelector('.bulles-passions');
+const pinceauBulles = ciel.getContext('2d');
+const doigt = { x: -1000, y: -1000 };
+let bullesPassions = [];
+
+function placerBullesPassions() {
   const ratio = devicePixelRatio || 1;
-  reseau.width = reseau.offsetWidth * ratio;
-  reseau.height = reseau.offsetHeight * ratio;
-  crayon.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const nombre = Math.round(reseau.offsetWidth * reseau.offsetHeight / 14000);
-  noeuds = Array.from({ length: nombre }, () => ({
-    x: Math.random() * reseau.offsetWidth,
-    y: Math.random() * reseau.offsetHeight,
-    vx: (Math.random() - 0.5) * 0.4,
-    vy: (Math.random() - 0.5) * 0.4
+  ciel.width = ciel.offsetWidth * ratio;
+  ciel.height = ciel.offsetHeight * ratio;
+  pinceauBulles.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const nombre = Math.round(ciel.offsetWidth / 40);
+  bullesPassions = Array.from({ length: nombre }, () => ({
+    x: Math.random() * ciel.offsetWidth,
+    y: Math.random() * ciel.offsetHeight,
+    v: 0.2 + Math.random() * 0.4,
+    r: 3 + Math.random() * 6,
+    note: Math.random() < 0.35 ? (Math.random() < 0.5 ? '♪' : '♫') : ''
   }));
 }
 
-function relier(a, b, distance, max) {
-  crayon.globalAlpha = (1 - distance / max) * 0.6;
-  crayon.beginPath();
-  crayon.moveTo(a.x, a.y);
-  crayon.lineTo(b.x, b.y);
-  crayon.stroke();
-}
-
-function dessinerReseau() {
-  const l = reseau.offsetWidth;
-  const h = reseau.offsetHeight;
+function dessinerBullesPassions() {
+  const l = ciel.offsetWidth;
+  const h = ciel.offsetHeight;
   const couleur = racine.classList.contains('nuit') ? '#429FE3' : '#6183B2';
-  crayon.clearRect(0, 0, l, h);
-  crayon.fillStyle = couleur;
-  crayon.strokeStyle = couleur;
-  crayon.lineWidth = 1;
-  noeuds.forEach((a, i) => {
+  pinceauBulles.clearRect(0, 0, l, h);
+  pinceauBulles.fillStyle = couleur;
+  pinceauBulles.strokeStyle = couleur;
+  pinceauBulles.font = '18px sans-serif';
+  bullesPassions.forEach(b => {
     if (!calme()) {
-      a.x += a.vx;
-      a.y += a.vy;
-      if (a.x < 0 || a.x > l) a.vx *= -1;
-      if (a.y < 0 || a.y > h) a.vy *= -1;
+      b.y -= b.v;
+      const dx = b.x - doigt.x;
+      const dy = b.y - doigt.y;
+      const d = Math.hypot(dx, dy) || 1;
+      if (d < 90) {
+        b.x += dx / d * (90 - d) * 0.08;
+        b.y += dy / d * (90 - d) * 0.08;
+      }
+      if (b.y < -20) {
+        b.y = h + 20;
+        b.x = Math.random() * l;
+      }
     }
-    for (let j = i + 1; j < noeuds.length; j++) {
-      const d = Math.hypot(a.x - noeuds[j].x, a.y - noeuds[j].y);
-      if (d < 110) relier(a, noeuds[j], d, 110);
+    pinceauBulles.globalAlpha = 0.5;
+    if (b.note) {
+      pinceauBulles.fillText(b.note, b.x, b.y);
+    } else {
+      pinceauBulles.beginPath();
+      pinceauBulles.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      pinceauBulles.stroke();
     }
-    const d = Math.hypot(a.x - curseur.x, a.y - curseur.y);
-    if (d < 180) relier(a, curseur, d, 180);
-    crayon.globalAlpha = 0.7;
-    crayon.beginPath();
-    crayon.arc(a.x, a.y, 2.2, 0, Math.PI * 2);
-    crayon.fill();
   });
-  crayon.globalAlpha = 1;
-  requestAnimationFrame(dessinerReseau);
+  pinceauBulles.globalAlpha = 1;
+  requestAnimationFrame(dessinerBullesPassions);
 }
 
-document.querySelector('#engagements').addEventListener('pointermove', e => {
-  const zone = reseau.getBoundingClientRect();
-  curseur.x = e.clientX - zone.left;
-  curseur.y = e.clientY - zone.top;
+passions.addEventListener('pointermove', e => {
+  const zone = ciel.getBoundingClientRect();
+  doigt.x = e.clientX - zone.left;
+  doigt.y = e.clientY - zone.top;
 });
-document.querySelector('#engagements').addEventListener('pointerleave', () => {
-  curseur.x = -1000;
-  curseur.y = -1000;
+passions.addEventListener('pointerleave', () => {
+  doigt.x = -1000;
+  doigt.y = -1000;
 });
-window.addEventListener('resize', placerNoeuds);
-placerNoeuds();
-dessinerReseau();
+window.addEventListener('resize', placerBullesPassions);
+placerBullesPassions();
+dessinerBullesPassions();
 
 const espace = document.querySelector('.tuiles');
 const bulles = [...espace.children].map(li => ({ li, x: 0, y: 0, vx: 0, vy: 0, prise: false, survol: false, ouverte: false }));
@@ -415,39 +497,39 @@ function fermerInfo() {
   bulles.forEach(b => b.ouverte = false);
 }
 
-function ouvrirInfo(b) {
+function ouvrirInfo(li, b) {
   fermerInfo();
-  b.ouverte = true;
-  const techno = b.li.dataset.techno;
+  if (b) b.ouverte = true;
+  const techno = li.dataset.techno;
   const liste = projets.filter(p => p.technos.includes(techno));
   const titre = document.createElement('p');
   titre.className = 'info-titre';
-  titre.textContent = (anglaisActif() ? 'Used in · ' : 'Utilisé dans · ') + b.li.querySelector('.nom').textContent;
+  titre.textContent = (anglaisActif() ? 'Used in · ' : 'Utilisé dans · ') + (li.querySelector('.nom') || li).textContent;
   const ul = document.createElement('ul');
   liste.forEach(p => {
-    const li = document.createElement('li');
+    const item = document.createElement('li');
     const a = document.createElement('a');
     a.href = p.lien;
     a.textContent = anglaisActif() ? p.en : p.nom;
-    li.append(a);
-    ul.append(li);
+    item.append(a);
+    ul.append(item);
   });
   if (!liste.length) {
-    const li = document.createElement('li');
-    li.textContent = anglaisActif() ? 'Not in a project on this site yet' : 'Pas encore dans un projet de ce site';
-    ul.append(li);
+    const item = document.createElement('li');
+    item.textContent = anglaisActif() ? 'Not in a project on this site yet' : 'Pas encore dans un projet de ce site';
+    ul.append(item);
   }
   info.replaceChildren(titre, ul);
   info.hidden = false;
   const zone = espace.parentElement.getBoundingClientRect();
-  const rond = b.li.getBoundingClientRect();
+  const rond = li.getBoundingClientRect();
   const gauche = Math.min(Math.max(rond.left + rond.width / 2 - zone.left - info.offsetWidth / 2, 0), zone.width - info.offsetWidth);
   info.style.left = gauche + 'px';
   info.style.top = rond.top - zone.top - info.offsetHeight - 10 + 'px';
 }
 
 document.addEventListener('pointerdown', e => {
-  if (!info.contains(e.target) && !e.target.closest('.tuiles li')) fermerInfo();
+  if (!info.contains(e.target) && !e.target.closest('[data-techno]')) fermerInfo();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') fermerInfo();
@@ -524,20 +606,26 @@ function animerEspace() {
 bulles.forEach(b => {
   b.li.addEventListener('pointerenter', () => b.survol = true);
   b.li.addEventListener('pointerleave', () => b.survol = false);
-  b.li.tabIndex = 0;
-  b.li.setAttribute('role', 'button');
-  b.li.addEventListener('keydown', e => {
+});
+
+document.querySelectorAll('#competences [data-techno]').forEach(li => {
+  const b = bulles.find(x => x.li === li);
+  li.parentElement.setAttribute('role', 'none');
+  li.tabIndex = 0;
+  li.setAttribute('role', 'button');
+  li.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      ouvrirInfo(b);
+      ouvrirInfo(li, b);
     }
   });
+  if (!b) li.addEventListener('click', () => ouvrirInfo(li));
 });
 
 bulles.forEach(b => b.li.addEventListener('pointerdown', e => {
   const depart = { x: e.clientX, y: e.clientY };
   const clic = f => {
-    if (Math.hypot(f.clientX - depart.x, f.clientY - depart.y) < 5) ouvrirInfo(b);
+    if (Math.hypot(f.clientX - depart.x, f.clientY - depart.y) < 5) ouvrirInfo(b.li, b);
     removeEventListener('pointerup', clic);
   };
   addEventListener('pointerup', clic);

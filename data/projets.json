@@ -3,56 +3,162 @@
     "nom": "API-Culture",
     "en": "API-Culture",
     "lien": "#projets",
-    "technos": ["Python", "SQL", "IA générative", "JavaScript", "HTML/CSS", "FastAPI", "Figma", "Git", "GitHub"],
-    "toutes": ["Python", "FastAPI", "SQLite", "JavaScript", "HTML/CSS", "API Gemini", "Figma", "Docker", "Git", "GitHub"]
+    "technos": [
+      "Python",
+      "SQL",
+      "IA générative",
+      "JavaScript",
+      "HTML/CSS",
+      "FastAPI",
+      "Figma",
+      "Git",
+      "GitHub",
+      "Conception de BDD",
+      "Gestion de projet"
+    ],
+    "toutes": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "JavaScript",
+      "HTML/CSS",
+      "API Gemini",
+      "Figma",
+      "Docker",
+      "Git",
+      "GitHub"
+    ]
   },
   {
     "nom": "First Row",
     "en": "First Row",
     "lien": "#projets",
-    "technos": [],
-    "toutes": ["GoPaaS", "Cahier des charges", "Modèle de données"]
+    "technos": [
+      "Conception de BDD"
+    ],
+    "toutes": [
+      "GoPaaS",
+      "Cahier des charges",
+      "Modèle de données"
+    ]
   },
   {
     "nom": "JE-01 · Robot suiveur de ligne",
     "en": "JE-01 · Line-following robot",
     "lien": "#projets",
     "technos": [],
-    "toutes": ["Arduino", "Capteurs", "Servomoteurs"]
+    "toutes": [
+      "Arduino",
+      "Capteurs",
+      "Servomoteurs"
+    ]
   },
   {
     "nom": "UFO-CATCHER",
     "en": "UFO-CATCHER",
     "lien": "#projets",
-    "technos": ["Python", "SQL", "HTML/CSS", "JavaScript", "Raspberry Pi", "Figma"],
-    "toutes": ["Python", "Pygame", "Flask", "SQLite3", "HTML/CSS", "JavaScript", "Raspberry Pi", "Figma"]
+    "technos": [
+      "Python",
+      "SQL",
+      "HTML/CSS",
+      "JavaScript",
+      "Raspberry Pi",
+      "Figma",
+      "Flask",
+      "Conception de BDD",
+      "Gestion de projet"
+    ],
+    "toutes": [
+      "Python",
+      "Pygame",
+      "Flask",
+      "SQLite3",
+      "HTML/CSS",
+      "JavaScript",
+      "Raspberry Pi",
+      "Figma"
+    ]
   },
   {
     "nom": "Éco-sys",
     "en": "Éco-sys",
     "lien": "#projets",
-    "technos": ["C", "Linux", "Git", "GitHub"],
-    "toutes": ["C", "Valgrind", "Makefile", "gnuplot", "Linux", "Git", "GitHub"]
+    "technos": [
+      "C",
+      "Linux",
+      "Git",
+      "GitHub"
+    ],
+    "toutes": [
+      "C",
+      "Valgrind",
+      "Makefile",
+      "gnuplot",
+      "Linux",
+      "Git",
+      "GitHub"
+    ]
   },
   {
     "nom": "Stage NIDS Consulting",
     "en": "NIDS Consulting internship",
     "lien": "#experiences",
-    "technos": ["IA générative", "JavaScript", "HTML/CSS"],
-    "toutes": ["GoPaaS", "Workflows", "Agents", "RAG", "Webhooks", "JavaScript", "HTML/CSS"]
+    "technos": [
+      "IA générative",
+      "JavaScript",
+      "HTML/CSS"
+    ],
+    "toutes": [
+      "GoPaaS",
+      "Workflows",
+      "Agents",
+      "RAG",
+      "Webhooks",
+      "JavaScript",
+      "HTML/CSS"
+    ]
   },
   {
     "nom": "TME de statistique (L3)",
     "en": "Statistics lab work (3rd year)",
     "lien": "#formation",
-    "technos": ["Python", "NumPy"],
-    "toutes": ["Python", "NumPy", "Jupyter"]
+    "technos": [
+      "Python",
+      "NumPy"
+    ],
+    "toutes": [
+      "Python",
+      "NumPy",
+      "Jupyter"
+    ]
+  },
+  {
+    "nom": "Biostatistiques (L1)",
+    "en": "Biostatistics (1st year)",
+    "lien": "#formation",
+    "technos": [
+      "R"
+    ],
+    "toutes": [
+      "R"
+    ]
   },
   {
     "nom": "Ce site",
     "en": "This website",
     "lien": "#haut",
-    "technos": ["HTML/CSS", "JavaScript", "Git", "GitHub"],
-    "toutes": ["HTML/CSS", "JavaScript", "Git", "GitHub", "GitHub Pages"]
+    "technos": [
+      "HTML/CSS",
+      "JavaScript",
+      "Git",
+      "GitHub"
+    ],
+    "toutes": [
+      "HTML/CSS",
+      "JavaScript",
+      "Git",
+      "GitHub",
+      "GitHub Pages"
+    ]
   }
 ]
