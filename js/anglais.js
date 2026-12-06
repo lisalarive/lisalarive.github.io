@@ -1,6 +1,6 @@
 const anglais = {
   "Elle a créé Geneformer, un modèle de deep learning en open source entraîné sur les données de millions de cellules, qui a repéré en 2023 des gènes capables de rétablir des cellules cardiaques malades.": "She created Geneformer, an open source deep learning model trained on data from millions of cells, which in 2023 identified genes able to restore diseased heart cells.",
-  "Ce qui m'inspire": "What inspires me",
+  "Elle m'inspire": "She inspires me",
   "Christina V. Theodoris · médecin et chercheuse en biologie computationnelle": "Christina V. Theodoris · physician-scientist in computational biology",
   "Site d'Elles bougent": "Elles bougent website",
   "Version graphique": "Designed version",
