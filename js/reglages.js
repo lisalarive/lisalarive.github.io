@@ -1,5 +1,8 @@
 const html = document.documentElement;
 html.classList.add('js');
+const lien = new URLSearchParams(location.search);
+if (lien.has('recruteur')) localStorage.setItem('recruteur', 'oui');
+if (lien.get('langue') === 'en' || lien.get('langue') === 'fr') localStorage.setItem('langue', lien.get('langue'));
 if (localStorage.getItem('theme') === 'nuit') html.classList.add('nuit');
 if (localStorage.getItem('recruteur') === 'oui') html.classList.add('recruteur');
 if (localStorage.getItem('nb') === 'oui') html.classList.add('nb');

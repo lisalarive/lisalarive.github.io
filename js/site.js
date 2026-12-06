@@ -74,6 +74,10 @@ function traduire() {
     e.setAttribute(a, t(e.dataset['fr' + a.replace('-', '')]));
   }));
   document.title = t(titreFr);
+  document.querySelectorAll('[href*="CV_Lisa_LARIVE"], [src*="CV_Lisa_LARIVE"]').forEach(e => {
+    const attribut = e.hasAttribute('href') ? 'href' : 'src';
+    e.setAttribute(attribut, e.getAttribute(attribut).replace(/CV_Lisa_LARIVE(_EN)?\.pdf/, anglaisActif() ? 'CV_Lisa_LARIVE_EN.pdf' : 'CV_Lisa_LARIVE.pdf'));
+  });
   racine.lang = anglaisActif() ? 'en' : 'fr';
 }
 
@@ -119,6 +123,7 @@ document.querySelectorAll('.bascule-recruteur').forEach(b => b.onclick = () => {
   fermerAffichage();
   majBoutons();
   mesurerProjets();
+  lancerEspace();
   window.scrollTo(0, 0);
   defilement();
 });
@@ -395,11 +400,61 @@ placerNoeuds();
 dessinerReseau();
 
 const espace = document.querySelector('.tuiles');
-const bulles = [...espace.children].map(li => ({ li, x: 0, y: 0, vx: 0, vy: 0, prise: false }));
+const bulles = [...espace.children].map(li => ({ li, x: 0, y: 0, vx: 0, vy: 0, prise: false, survol: false, ouverte: false }));
 const taille = 64;
+const fixe = b => b.prise || b.survol || b.ouverte;
+const info = document.createElement('div');
+info.className = 'info-techno';
+info.hidden = true;
+espace.after(info);
+let projets = [];
+fetch('data/projets.json').then(r => r.json()).then(d => projets = d);
+
+function fermerInfo() {
+  info.hidden = true;
+  bulles.forEach(b => b.ouverte = false);
+}
+
+function ouvrirInfo(b) {
+  fermerInfo();
+  b.ouverte = true;
+  const techno = b.li.dataset.techno;
+  const liste = projets.filter(p => p.technos.includes(techno));
+  const titre = document.createElement('p');
+  titre.className = 'info-titre';
+  titre.textContent = (anglaisActif() ? 'Used in · ' : 'Utilisé dans · ') + b.li.querySelector('.nom').textContent;
+  const ul = document.createElement('ul');
+  liste.forEach(p => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = p.lien;
+    a.textContent = anglaisActif() ? p.en : p.nom;
+    li.append(a);
+    ul.append(li);
+  });
+  if (!liste.length) {
+    const li = document.createElement('li');
+    li.textContent = anglaisActif() ? 'Not in a project on this site yet' : 'Pas encore dans un projet de ce site';
+    ul.append(li);
+  }
+  info.replaceChildren(titre, ul);
+  info.hidden = false;
+  const zone = espace.parentElement.getBoundingClientRect();
+  const rond = b.li.getBoundingClientRect();
+  const gauche = Math.min(Math.max(rond.left + rond.width / 2 - zone.left - info.offsetWidth / 2, 0), zone.width - info.offsetWidth);
+  info.style.left = gauche + 'px';
+  info.style.top = rond.top - zone.top - info.offsetHeight - 10 + 'px';
+}
+
+document.addEventListener('pointerdown', e => {
+  if (!info.contains(e.target) && !e.target.closest('.tuiles li')) fermerInfo();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fermerInfo();
+});
 
 function lancerEspace() {
-  const actif = innerWidth >= 700 && !calme();
+  const actif = innerWidth >= 700 && !calme() && !racine.classList.contains('recruteur');
   espace.classList.toggle('espace', actif);
   bulles.forEach(b => {
     b.li.style.left = '';
@@ -429,15 +484,25 @@ function animerEspace() {
         const d = Math.hypot(dx, dy) || 1;
         if (d < taille + 10) {
           const pousse = (taille + 10 - d) / 2;
-          if (!a.prise) { a.x -= dx / d * pousse; a.y -= dy / d * pousse; }
-          if (!b.prise) { b.x += dx / d * pousse; b.y += dy / d * pousse; }
-          [a.vx, b.vx] = [b.vx, a.vx];
-          [a.vy, b.vy] = [b.vy, a.vy];
+          if (!fixe(a)) { a.x -= dx / d * pousse; a.y -= dy / d * pousse; }
+          if (!fixe(b)) { b.x += dx / d * pousse; b.y += dy / d * pousse; }
+          if (a.survol || a.ouverte) {
+            const v = Math.max(Math.hypot(b.vx, b.vy), 0.3);
+            b.vx = dx / d * v;
+            b.vy = dy / d * v;
+          } else if (b.survol || b.ouverte) {
+            const v = Math.max(Math.hypot(a.vx, a.vy), 0.3);
+            a.vx = -dx / d * v;
+            a.vy = -dy / d * v;
+          } else {
+            [a.vx, b.vx] = [b.vx, a.vx];
+            [a.vy, b.vy] = [b.vy, a.vy];
+          }
         }
       }
     });
     bulles.forEach(b => {
-      if (!b.prise) {
+      if (!fixe(b)) {
         if (Math.hypot(b.vx, b.vy) > 0.3) {
           b.vx *= 0.97;
           b.vy *= 0.97;
@@ -456,7 +521,26 @@ function animerEspace() {
   requestAnimationFrame(animerEspace);
 }
 
+bulles.forEach(b => {
+  b.li.addEventListener('pointerenter', () => b.survol = true);
+  b.li.addEventListener('pointerleave', () => b.survol = false);
+  b.li.tabIndex = 0;
+  b.li.setAttribute('role', 'button');
+  b.li.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      ouvrirInfo(b);
+    }
+  });
+});
+
 bulles.forEach(b => b.li.addEventListener('pointerdown', e => {
+  const depart = { x: e.clientX, y: e.clientY };
+  const clic = f => {
+    if (Math.hypot(f.clientX - depart.x, f.clientY - depart.y) < 5) ouvrirInfo(b);
+    removeEventListener('pointerup', clic);
+  };
+  addEventListener('pointerup', clic);
   if (!espace.classList.contains('espace')) return;
   e.preventDefault();
   const zone = espace.getBoundingClientRect();

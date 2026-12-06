@@ -1,4 +1,8 @@
 const anglais = {
+  "API-Culture, projet que j'ai dirigé": "API-Culture, a project I led",
+  "collégiennes rencontrées avec Elles bougent": "middle-school girls met through Elles bougent",
+  "en NSI au bac, mention Très Bien": "in Computer Science at the Baccalauréat, highest honours",
+  "projets détaillés plus bas": "projects detailed below",
   "Aller au contenu": "Skip to content",
   "Lisa Larive, accueil": "Lisa Larive, home",
   "Affichage": "Display",
@@ -149,6 +153,9 @@ const anglais = {
   "· Langue maternelle": "· Native language",
   "Anglais": "English",
   "Espagnol": "Spanish",
+  "Ibis RockCorps": "Ibis RockCorps",
+  "2024 et 2025": "2024 and 2025",
+  "Deux actions bénévoles menées dans l'esprit d'entraide du mouvement citoyen RockCorps, « Tu donnes, tu reçois ».": "Two volunteering actions in the spirit of mutual aid of the RockCorps citizen movement, “Give, get”.",
   "Musique": "Music",
   "Le robot JE-01 suit une ligne noire au sol": "The JE-01 robot follows a black line on the floor",
   "JE-01 · Robot suiveur de ligne": "JE-01 · Line-following robot",
