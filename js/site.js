@@ -574,47 +574,72 @@ lancerToile(document.querySelector('#tutorat'), '.symboles', (p, l, h, t, souris
   }
 });
 
-const oiseaux = Array.from({ length: 12 }, (_, n) => ({ phase: n * 1.7, taille: 7 + (n % 3) * 3, vitesse: 0.25 + (n % 4) * 0.07, vx: 0.3, vy: 0, aile: n }));
-
-lancerToile(document.querySelector('#interets'), '.oiseaux', (p, l, h, t, souris) => {
-  p.strokeStyle = racine.classList.contains('nuit') ? '#f07ab0' : '#dd0165';
-  p.lineWidth = 1.6;
-  p.lineCap = 'round';
-  p.globalAlpha = 0.4;
-  for (const o of oiseaux) {
-    if (o.x === undefined) {
-      o.x = Math.random() * l;
-      o.y = Math.random() * h;
-    }
-    if (t) {
-      const dx = o.x - souris.x;
-      const dy = o.y - souris.y;
-      const d = Math.hypot(dx, dy) || 1;
-      if (d < 120) {
-        o.vx += dx / d * (120 - d) * 0.0012;
-        o.vy += dy / d * (120 - d) * 0.0012;
-      }
-      o.vx += (o.vitesse - o.vx) * 0.04;
-      o.vy += (Math.sin(t / 1300 + o.phase) * 0.25 - o.vy) * 0.04;
-      o.x += o.vx;
-      o.y += o.vy;
-      if (o.x > l + 20) o.x = -20;
-      if (o.x < -20) o.x = l + 20;
-      if (o.y > h + 20) o.y = -20;
-      if (o.y < -20) o.y = h + 20;
-      o.aile += 0.04 + Math.hypot(o.vx, o.vy) * 0.03;
-    }
-    const s = o.taille;
-    const a = Math.sin(o.aile) * s * 0.25 - s * 0.1;
-    p.save();
-    p.translate(o.x, o.y);
-    p.rotate(Math.max(-0.4, Math.min(0.4, o.vy * 0.5)));
+lancerToile(document.querySelector('#interets'), '.adn', (p, l, h, t, souris) => {
+  const rose = racine.classList.contains('nuit') ? '#f07ab0' : '#dd0165';
+  const centre = h * 0.5;
+  const hauteur = Math.min(90, h * 0.12);
+  p.strokeStyle = rose;
+  p.fillStyle = rose;
+  p.lineWidth = 1.2;
+  for (let x = -10; x < l + 20; x += 16) {
+    const d = Math.hypot(x - souris.x, centre - souris.y);
+    const proche = d < 220 ? 1 - d / 220 : 0;
+    const angle = x / 60 + t / 4000 + proche * Math.sin(t / 400 + x / 20) * 0.6;
+    const a = hauteur * (1 + proche * 0.6);
+    const y1 = centre + Math.sin(angle) * a;
+    const y2 = centre - Math.sin(angle) * a;
+    const devant = Math.cos(angle);
+    p.globalAlpha = 0.15;
     p.beginPath();
-    p.moveTo(-s, a);
-    p.quadraticCurveTo(-s * 0.55, -s * 0.6, 0, 0);
-    p.quadraticCurveTo(s * 0.55, -s * 0.6, s, a);
+    p.moveTo(x, y1);
+    p.lineTo(x, y2);
     p.stroke();
-    p.restore();
+    p.globalAlpha = 0.3 + devant * 0.2;
+    p.beginPath();
+    p.arc(x, y1, 3 + devant * 1.5, 0, 6.3);
+    p.fill();
+    p.globalAlpha = 0.3 - devant * 0.2;
+    p.beginPath();
+    p.arc(x, y2, 3 - devant * 1.5, 0, 6.3);
+    p.fill();
+  }
+});
+
+const etoiles = Array.from({ length: innerWidth < 700 ? 70 : 140 }, () => ({ x: Math.random(), y: Math.random(), phase: Math.random() * 6.3, lumiere: 0 }));
+
+lancerToile(document.querySelector('#contact'), '.constellation', (p, l, h, t, souris) => {
+  const couleur = racine.classList.contains('nuit') ? '#8cc8f5' : '#125CAB';
+  const points = etoiles.map(e => {
+    const x = e.x * l + Math.sin(t / 4000 + e.phase) * 6;
+    const y = e.y * h + Math.cos(t / 5000 + e.phase) * 6;
+    const d = Math.hypot(x - souris.x, y - souris.y);
+    e.lumiere = Math.max(d < 180 ? 1 - d / 180 : 0, e.lumiere * 0.985);
+    if (t && Math.random() < 0.0003) e.lumiere = 1;
+    return { x, y, e };
+  });
+  p.strokeStyle = couleur;
+  p.lineWidth = 1;
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const a = points[i];
+      const b = points[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const force = Math.min(a.e.lumiere, b.e.lumiere);
+      if (d < 130 && force > 0.05) {
+        p.globalAlpha = force * (1 - d / 130) * 0.8;
+        p.beginPath();
+        p.moveTo(a.x, a.y);
+        p.lineTo(b.x, b.y);
+        p.stroke();
+      }
+    }
+  }
+  p.fillStyle = couleur;
+  for (const a of points) {
+    p.globalAlpha = Math.max(0, 0.25 + a.e.lumiere * 0.75 + Math.sin(t / 900 + a.e.phase) * 0.08);
+    p.beginPath();
+    p.arc(a.x, a.y, 1.2 + a.e.lumiere * 2.2, 0, 6.3);
+    p.fill();
   }
 });
 

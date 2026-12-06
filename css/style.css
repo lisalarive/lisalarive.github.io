@@ -1804,13 +1804,19 @@ main .projet.apparait.visible:hover {
   overflow: hidden;
 }
 
+#contact {
+  position: relative;
+  isolation: isolate;
+}
+
 .points,
 .reseau,
 .ondes,
 .ronds-eau,
 .symboles,
 .etincelles,
-.oiseaux,
+.adn,
+.constellation,
 .paillettes {
   position: absolute;
   top: 0;
