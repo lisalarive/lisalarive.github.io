@@ -144,6 +144,21 @@
     ]
   },
   {
+    "nom": "Cours de L2",
+    "en": "2nd-year courses",
+    "lien": "#formation",
+    "technos": [
+      "Java",
+      "MIPS"
+    ],
+    "toutes": [
+      "Java",
+      "OCaml",
+      "MIPS",
+      "C"
+    ]
+  },
+  {
     "nom": "Ce site",
     "en": "This website",
     "lien": "#haut",

@@ -1796,7 +1796,9 @@ main .projet.apparait.visible:hover {
 #interets,
 #passions,
 #langues,
-#certifications {
+#certifications,
+#formation,
+#tutorat {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1804,7 +1806,9 @@ main .projet.apparait.visible:hover {
 
 .points,
 .reseau,
-.bulles-passions {
+.ondes,
+.ronds-eau,
+.symboles {
   position: absolute;
   top: 0;
   left: calc(50% - 50vw);
@@ -1850,98 +1854,38 @@ main .projet.apparait.visible:hover {
 .chiffres strong { font-size: 1.6rem; color: var(--titre); line-height: 1; }
 .chiffres span { font-size: 0.85rem; color: var(--texte-doux); }
 .recruteur .bref { padding: 14px 18px; border-left: 4px solid var(--bleu-vif); border-radius: 0 12px 12px 0; background: var(--carte); }
-.recruteur .points, .recruteur .reseau, .recruteur .bulles-passions, .recruteur .saluts { display: none; }
-.recruteur .cadre-photo::before { animation: none; }
-@media (max-width: 700px) { .chiffres { grid-template-columns: repeat(2, 1fr); } }
-
-@media (max-height: 680px) {
-  .panneau { gap: 6px; }
-  .panneau a, .panneau .groupe button { padding: 1px 0; font-size: 0.88rem; }
-  .groupe-titre { margin-bottom: 2px; }
-}
-
-.mots-defilent {
-  overflow: hidden;
-  border-top: 1px solid var(--bordure);
-  border-bottom: 1px solid var(--bordure);
-  background-color: var(--carte);
-  padding: 10px 0;
-  margin: 36px calc(50% - 50vw);
-}
-.piste-mots {
-  display: flex;
-  width: max-content;
-  animation: defiler-mots 80s linear infinite;
-}
-.mots-defilent:hover .piste-mots { animation-play-state: paused; }
-.piste-mots span {
-  font-weight: 600;
-  color: var(--texte-doux);
-  white-space: nowrap;
-}
-.piste-mots span::after {
-  content: "·";
-  margin: 0 18px;
-  color: var(--bleu-vif);
-}
-@keyframes defiler-mots { to { transform: translateX(-50%); } }
-.recruteur .mots-defilent { display: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .piste-mots { animation: none; }
-}
-
-#certifications::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: linear-gradient(rgba(66, 159, 227, 0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(66, 159, 227, 0.35) 1px, transparent 1px);
-  background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), #000, transparent);
-  mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), #000, transparent);
-}
-#certifications::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle 160px at var(--x, -500px) var(--y, -500px), rgba(66, 159, 227, 0.18), transparent);
-}
-.recruteur #certifications::before, .recruteur #certifications::after { display: none; }
-.saluts {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.saluts span {
-  position: absolute;
-  bottom: -40px;
-  font-size: 2.2rem;
-  font-weight: 600;
-  color: var(--bleu-vif);
-  opacity: 0;
-  animation: saluer 18s linear infinite;
-}
-.saluts span:nth-child(1) { left: 6%; animation-delay: 0s; }
-.saluts span:nth-child(2) { left: 28%; animation-delay: 3s; }
-.saluts span:nth-child(3) { left: 50%; animation-delay: 6s; }
-.saluts span:nth-child(4) { left: 68%; animation-delay: 9s; }
-.saluts span:nth-child(5) { left: 84%; animation-delay: 12s; }
-.saluts span:nth-child(6) { left: 40%; animation-delay: 15s; }
-@keyframes saluer {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 0.18; }
-  85% { opacity: 0.18; }
-  100% { transform: translateY(-200px); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .saluts { display: none; }
-}
-.calme .saluts { display: none; }
+.recruteur .points, .recruteur .reseau, .recruteur .ondes, .recruteur .ronds-eau, .recruteur .symboles, .recruteur .aurore { display: none; }
 
 .panneau .groupe { margin: 0; }
 .panneau .groupe + .groupe { margin-top: 8px; }
+
+.aurore {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(70px);
+  opacity: 0.55;
+}
+.aurore span {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+}
+.aurore span:nth-child(1) { left: 5%; top: 10%; background: #8ec5f2; animation: flotter 22s ease-in-out infinite alternate; }
+.aurore span:nth-child(2) { right: 5%; bottom: 5%; background: #9fd3f5; animation: flotter 26s ease-in-out infinite alternate-reverse; }
+.aurore span:nth-child(3) { left: -20%; top: -30%; width: 120px; height: 160%; border-radius: 60px; background: #ffffff; rotate: 20deg; animation: reflet 11s ease-in-out infinite; }
+.nuit .aurore span:nth-child(3) { background: #429FE3; }
+@keyframes reflet {
+  0% { left: -20%; opacity: 0; }
+  15% { opacity: 0.9; }
+  60% { left: 110%; opacity: 0; }
+  100% { left: 110%; opacity: 0; }
+}
+.nuit .aurore { opacity: 0.35; }
+@keyframes flotter {
+  to { transform: translate(120px, 60px) scale(1.2); }
+}
+
+.logo-ecole.logo-rockcorps { width: 96px; max-width: none; object-fit: cover; object-position: center; padding: 0 4px; }

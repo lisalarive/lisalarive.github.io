@@ -411,75 +411,96 @@ certifs.addEventListener('pointermove', e => {
   certifs.style.setProperty('--y', e.clientY - zone.top + 'px');
 });
 
-const passions = document.querySelector('#passions');
-const ciel = passions.querySelector('.bulles-passions');
-const pinceauBulles = ciel.getContext('2d');
-const doigt = { x: -1000, y: -1000 };
-let bullesPassions = [];
-
-function placerBullesPassions() {
-  const ratio = devicePixelRatio || 1;
-  ciel.width = ciel.offsetWidth * ratio;
-  ciel.height = ciel.offsetHeight * ratio;
-  pinceauBulles.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const nombre = Math.round(ciel.offsetWidth / 40);
-  bullesPassions = Array.from({ length: nombre }, () => ({
-    x: Math.random() * ciel.offsetWidth,
-    y: Math.random() * ciel.offsetHeight,
-    v: 0.2 + Math.random() * 0.4,
-    r: 3 + Math.random() * 6,
-    note: Math.random() < 0.35 ? (Math.random() < 0.5 ? '♪' : '♫') : ''
-  }));
-}
-
-function dessinerBullesPassions() {
-  const l = ciel.offsetWidth;
-  const h = ciel.offsetHeight;
-  const couleur = racine.classList.contains('nuit') ? '#429FE3' : '#6183B2';
-  pinceauBulles.clearRect(0, 0, l, h);
-  pinceauBulles.fillStyle = couleur;
-  pinceauBulles.strokeStyle = couleur;
-  pinceauBulles.font = '18px sans-serif';
-  bullesPassions.forEach(b => {
-    if (!calme()) {
-      b.y -= b.v;
-      const dx = b.x - doigt.x;
-      const dy = b.y - doigt.y;
-      const d = Math.hypot(dx, dy) || 1;
-      if (d < 90) {
-        b.x += dx / d * (90 - d) * 0.08;
-        b.y += dy / d * (90 - d) * 0.08;
-      }
-      if (b.y < -20) {
-        b.y = h + 20;
-        b.x = Math.random() * l;
-      }
-    }
-    pinceauBulles.globalAlpha = 0.5;
-    if (b.note) {
-      pinceauBulles.fillText(b.note, b.x, b.y);
-    } else {
-      pinceauBulles.beginPath();
-      pinceauBulles.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      pinceauBulles.stroke();
-    }
+function lancerToile(section, classe, dessiner) {
+  const toile = section.querySelector(classe);
+  const pinceau = toile.getContext('2d');
+  const souris = { x: -1000, y: -1000, bouge: 0 };
+  function placer() {
+    const ratio = devicePixelRatio || 1;
+    toile.width = toile.offsetWidth * ratio;
+    toile.height = toile.offsetHeight * ratio;
+    pinceau.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  function boucle(t) {
+    const l = toile.offsetWidth;
+    const h = toile.offsetHeight;
+    pinceau.clearRect(0, 0, l, h);
+    pinceau.strokeStyle = racine.classList.contains('nuit') ? '#429FE3' : '#6183B2';
+    dessiner(pinceau, l, h, calme() ? 0 : t, souris);
+    pinceau.globalAlpha = 1;
+    requestAnimationFrame(boucle);
+  }
+  section.addEventListener('pointermove', e => {
+    const zone = toile.getBoundingClientRect();
+    souris.x = e.clientX - zone.left;
+    souris.y = e.clientY - zone.top;
+    souris.bouge = performance.now();
   });
-  pinceauBulles.globalAlpha = 1;
-  requestAnimationFrame(dessinerBullesPassions);
+  section.addEventListener('pointerleave', () => {
+    souris.x = -1000;
+    souris.y = -1000;
+  });
+  window.addEventListener('resize', placer);
+  placer();
+  requestAnimationFrame(boucle);
 }
 
-passions.addEventListener('pointermove', e => {
-  const zone = ciel.getBoundingClientRect();
-  doigt.x = e.clientX - zone.left;
-  doigt.y = e.clientY - zone.top;
+lancerToile(document.querySelector('#langues'), '.ondes', (p, l, h, t, souris) => {
+  p.lineWidth = 1.5;
+  for (let n = 0; n < 3; n++) {
+    p.globalAlpha = 0.35 - n * 0.08;
+    p.beginPath();
+    for (let x = 0; x <= l; x += 6) {
+      const proche = Math.max(0, 1 - Math.abs(x - souris.x) / 260) * (Math.abs(h / 2 - souris.y) < h ? 1 : 0);
+      const ampleur = 10 + n * 6 + proche * 34;
+      const y = h / 2 + Math.sin(x * (0.008 + n * 0.003) + t / (700 + n * 250) + n) * ampleur;
+      if (x === 0) p.moveTo(x, y);
+      else p.lineTo(x, y);
+    }
+    p.stroke();
+  }
 });
-passions.addEventListener('pointerleave', () => {
-  doigt.x = -1000;
-  doigt.y = -1000;
+
+const ronds = [];
+let dernierRond = 0;
+lancerToile(document.querySelector('#passions'), '.ronds-eau', (p, l, h, t, souris) => {
+  if (t && souris.x > -1000 && t - souris.bouge < 100 && t - dernierRond > 600 && ronds.length < 3) {
+    ronds.push({ x: souris.x, y: souris.y, debut: t });
+    dernierRond = t;
+  }
+  if (t && t - dernierRond > 5000) {
+    ronds.push({ x: Math.random() * l, y: Math.random() * h, debut: t });
+    dernierRond = t;
+  }
+  p.lineWidth = 1.5;
+  for (let n = ronds.length - 1; n >= 0; n--) {
+    const age = (t - ronds[n].debut) / 3000;
+    if (age > 1 || !t) {
+      if (t) ronds.splice(n, 1);
+      continue;
+    }
+    p.globalAlpha = (1 - age) * 0.3;
+    p.beginPath();
+    p.arc(ronds[n].x, ronds[n].y, 10 + age * 90, 0, Math.PI * 2);
+    p.stroke();
+  }
 });
-window.addEventListener('resize', placerBullesPassions);
-placerBullesPassions();
-dessinerBullesPassions();
+
+const signes = ['+', '−', '×', '÷', 'π', '√', 'Σ', '∫', '=', 'x²', '∞', 'Δ'].map((s, n) => ({ s, x: (n * 0.37) % 1, y: (n * 0.61) % 1, v: 0.004 + (n % 4) * 0.002, taille: 16 + (n % 3) * 6 }));
+
+lancerToile(document.querySelector('#tutorat'), '.symboles', (p, l, h, t, souris) => {
+  p.fillStyle = p.strokeStyle;
+  p.textAlign = 'center';
+  p.textBaseline = 'middle';
+  for (const g of signes) {
+    const x = g.x * l + Math.sin(t / 3000 + g.x * 6) * 20;
+    const y = ((g.y - t * g.v / 1000) % 1 + 1) % 1 * (h + 60) - 30;
+    const proche = Math.max(0, 1 - Math.hypot(x - souris.x, y - souris.y) / 180);
+    p.globalAlpha = 0.28 + proche * 0.5;
+    p.font = `600 ${g.taille * (1 + proche * 0.6)}px system-ui, sans-serif`;
+    p.fillText(g.s, x, y);
+  }
+});
 
 const espace = document.querySelector('.tuiles');
 const bulles = [...espace.children].map(li => ({ li, x: 0, y: 0, vx: 0, vy: 0, prise: false, survol: false, ouverte: false }));
