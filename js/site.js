@@ -444,32 +444,27 @@ function lancerToile(section, classe, dessiner) {
   requestAnimationFrame(boucle);
 }
 
-const paillettes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), phase: Math.random() * 6.3, taille: 0.8 + Math.random() * 1.6, dx: 0, dy: 0 }));
+const paillettes = Array.from({ length: 240 }, () => ({ x: Math.random(), bande: (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, vitesse: 0.00002 + Math.random() * 0.00004, phase: Math.random() * 6.3, eclat: 0.4 + Math.random() * 1.2, taille: 0.6 + Math.random() * 1.1, dy: 0 }));
+let avantPaillettes = 0;
 
 lancerToile(document.querySelector('#certifications'), '.paillettes', (p, l, h, t, souris) => {
-  p.fillStyle = racine.classList.contains('nuit') ? '#e6ecf3' : '#8c9aae';
+  const nuit = racine.classList.contains('nuit');
+  const pas = t && avantPaillettes ? Math.min(50, t - avantPaillettes) : 0;
+  avantPaillettes = t;
   for (const s of paillettes) {
-    const x = s.x * l + s.dx;
-    const y = s.y * h + s.dy;
+    s.x = (s.x + s.vitesse * pas) % 1;
+    const x = s.x * l;
+    const milieu = h * 0.55 + Math.sin(s.x * 7 + t / 1800) * h * 0.18;
+    let y = milieu + s.bande * h * 0.22 + Math.sin(t / 700 + s.phase + s.x * 12) * 6;
     const d = Math.hypot(x - souris.x, y - souris.y);
-    const proche = d < 150 ? 1 - d / 150 : 0;
-    if (t) {
-      s.dx += (Math.cos(t / 400 + s.phase) * 14 * proche - s.dx) * 0.08;
-      s.dy += (Math.sin(t / 500 + s.phase) * 14 * proche - s.dy) * 0.08;
-    }
-    const r = s.taille * (1 + proche * 1.5);
-    p.globalAlpha = Math.min(1, 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t / 700 + s.phase)) + proche * 0.6);
+    const proche = d < 120 ? 1 - d / 120 : 0;
+    if (t) s.dy += ((y < souris.y ? -1 : 1) * proche * 30 - s.dy) * 0.06;
+    y += s.dy;
+    const brille = Math.pow(Math.max(0, Math.sin(t / 400 * s.eclat + s.phase)), 12);
+    p.globalAlpha = 0.35 + brille * 0.65;
+    p.fillStyle = brille > 0.5 ? (nuit ? '#ffffff' : '#5f6f86') : (nuit ? '#c9d3e0' : '#8c9aae');
     p.beginPath();
-    p.moveTo(x, y - r * 2);
-    p.lineTo(x + r * 0.5, y);
-    p.lineTo(x, y + r * 2);
-    p.lineTo(x - r * 0.5, y);
-    p.closePath();
-    p.moveTo(x - r * 2, y);
-    p.lineTo(x, y + r * 0.5);
-    p.lineTo(x + r * 2, y);
-    p.lineTo(x, y - r * 0.5);
-    p.closePath();
+    p.arc(x, y, s.taille * (1 + brille), 0, 6.3);
     p.fill();
   }
 });
@@ -776,3 +771,34 @@ window.addEventListener('resize', lancerEspace);
 lancerEspace();
 animerEspace();
 
+barreApp.forEach((lien, n) => lien.addEventListener('click', e => {
+  const cible = document.querySelector(lien.getAttribute('href'));
+  if (!cible || calme()) return;
+  e.preventDefault();
+  const avant = [...barreApp].findIndex(l => l.classList.contains('actif'));
+  const sens = n >= avant ? 1 : -1;
+  const page = document.querySelector('main');
+  page.style.transition = 'transform 0.18s ease-in, opacity 0.18s';
+  page.style.transform = 'translateX(' + -30 * sens + '%)';
+  page.style.opacity = '0';
+  setTimeout(() => {
+    page.style.transition = 'none';
+    page.style.transform = 'translateX(' + 30 * sens + '%)';
+    cible.scrollIntoView({ behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      page.style.transition = 'transform 0.25s ease-out, opacity 0.25s';
+      page.style.transform = '';
+      page.style.opacity = '';
+    }));
+  }, 180);
+}));
+
+document.querySelectorAll('.copier').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.dataset.texte).then(() => {
+    const texte = b.querySelector('span');
+    texte.textContent = t('Adresse copiée');
+    setTimeout(() => texte.textContent = t("Copier l'adresse"), 2000);
+  });
+}));
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
