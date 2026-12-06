@@ -32,7 +32,7 @@ const anglais = {
   "Dernière mise à jour le 6 décembre 2026": "Last updated on 6 December 2026",
   "Copier l'adresse": "Copy address",
   "Adresse copiée": "Address copied",
-  "Mon site sur ton téléphone": "My website on your phone",
+  "Voir mon site sur téléphone": "View my website on mobile",
   "Envoyer un mail": "Send an email",
   "Enregistrer mon contact": "Save my contact",
   "QR code vers larivelisa.dev": "QR code to larivelisa.dev",
