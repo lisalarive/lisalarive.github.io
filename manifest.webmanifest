@@ -9,19 +9,19 @@
   "lang": "fr",
   "icons": [
     {
-      "src": "/img/icone-192.png",
+      "src": "/img/icone-lisa-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icone-512.png",
+      "src": "/img/icone-lisa-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/img/icone-maskable-512.png",
+      "src": "/img/icone-lisa-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -199,6 +199,7 @@ const barre = document.querySelector('.progression span');
 const sections = [...document.querySelectorAll('main section[id]')];
 const liens = document.querySelectorAll('.panneau a[href^="#"]');
 const barreApp = document.querySelectorAll('.barre-app a');
+let glisse = false;
 const lignes = document.querySelectorAll('.ligne-parcours');
 const zone = document.querySelector('.defile-projets');
 const piste = document.querySelector('.grille-projets');
@@ -237,7 +238,7 @@ function defilement() {
   remonter.classList.toggle('visible', scrollY > 600);
   cvFlottant.classList.toggle('visible', scrollY > 400);
 
-  bandeau.classList.toggle('cache', scrollY > dernierY && scrollY > 200 && !corps.classList.contains('menu-ouvert') && !choix.classList.contains('ouvert'));
+  if (!glisse) bandeau.classList.toggle('cache', scrollY > dernierY && scrollY > 200 && !corps.classList.contains('menu-ouvert') && !choix.classList.contains('ouvert'));
   dernierY = scrollY;
 
   accueil.style.setProperty('--voile', Math.min(1, scrollY / accueil.offsetHeight));
@@ -444,28 +445,51 @@ function lancerToile(section, classe, dessiner) {
   requestAnimationFrame(boucle);
 }
 
-const paillettes = Array.from({ length: 240 }, () => ({ x: Math.random(), bande: (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, vitesse: 0.00002 + Math.random() * 0.00004, phase: Math.random() * 6.3, eclat: 0.4 + Math.random() * 1.2, taille: 0.6 + Math.random() * 1.1, dy: 0 }));
+const argent = ['#5d6878', '#7a8596', '#98a3b3', '#b7c0cc', '#d3d9e2', '#eef1f5', '#ffffff'];
+const certifs = document.querySelector('#certifications');
+const paillettes = Array.from({ length: innerWidth < 700 ? 900 : 2600 }, () => ({ x: Math.random(), bande: (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, vitesse: 0.000008 + Math.random() * 0.000012, angle: Math.random() * 6.3, tour: 0.0005 + Math.random() * 0.002, taille: 1 + Math.random() * 2.2, teinte: Math.floor(Math.random() * 4), dx: 0, dy: 0 }));
 let avantPaillettes = 0;
 
-lancerToile(document.querySelector('#certifications'), '.paillettes', (p, l, h, t, souris) => {
+lancerToile(certifs, '.paillettes', (p, l, h, t, souris) => {
+  const zone = certifs.getBoundingClientRect();
+  if (zone.bottom < 0 || zone.top > innerHeight) return;
   const nuit = racine.classList.contains('nuit');
   const pas = t && avantPaillettes ? Math.min(50, t - avantPaillettes) : 0;
   avantPaillettes = t;
+  const centre = x => h * 0.5 + Math.sin(x * 5 + t / 3000) * h * 0.2 + Math.sin(x * 11 - t / 2000) * h * 0.05;
+  p.fillStyle = nuit ? '#8d9bb0' : '#c3cbd6';
+  for (const largeur of [0.34, 0.24, 0.14]) {
+    p.globalAlpha = 0.12;
+    p.beginPath();
+    for (let i = 0; i <= 40; i++) p.lineTo(i / 40 * l, centre(i / 40) - h * largeur);
+    for (let i = 40; i >= 0; i--) p.lineTo(i / 40 * l, centre(i / 40) + h * largeur);
+    p.fill();
+  }
   for (const s of paillettes) {
     s.x = (s.x + s.vitesse * pas) % 1;
-    const x = s.x * l;
-    const milieu = h * 0.55 + Math.sin(s.x * 7 + t / 1800) * h * 0.18;
-    let y = milieu + s.bande * h * 0.22 + Math.sin(t / 700 + s.phase + s.x * 12) * 6;
-    const d = Math.hypot(x - souris.x, y - souris.y);
-    const proche = d < 120 ? 1 - d / 120 : 0;
-    if (t) s.dy += ((y < souris.y ? -1 : 1) * proche * 30 - s.dy) * 0.06;
+    s.angle += s.tour * pas;
+    let x = s.x * l;
+    let y = centre(s.x) + s.bande * h * 0.3;
+    if (t) {
+      const d = Math.hypot(x - souris.x, y - souris.y) || 1;
+      const proche = d < 140 ? 1 - d / 140 : 0;
+      s.dx += ((x - souris.x) / d * proche * 25 - s.dx) * 0.03;
+      s.dy += ((y - souris.y) / d * proche * 25 - s.dy) * 0.03;
+    }
+    x += s.dx;
     y += s.dy;
-    const brille = Math.pow(Math.max(0, Math.sin(t / 400 * s.eclat + s.phase)), 12);
-    p.globalAlpha = 0.35 + brille * 0.65;
-    p.fillStyle = brille > 0.5 ? (nuit ? '#ffffff' : '#5f6f86') : (nuit ? '#c9d3e0' : '#8c9aae');
-    p.beginPath();
-    p.arc(x, y, s.taille * (1 + brille), 0, 6.3);
-    p.fill();
+    const face = Math.abs(Math.cos(s.angle));
+    const reflet = Math.pow(face, 20);
+    const w = s.taille * (0.3 + 0.7 * face);
+    p.globalAlpha = 0.55 + reflet * 0.45;
+    p.fillStyle = argent[Math.min(6, s.teinte + Math.round(reflet * 4) + (nuit ? 1 : 0))];
+    p.fillRect(x - w / 2, y - s.taille / 2, w, s.taille);
+    if (reflet > 0.8) {
+      const g = s.taille * 1.8;
+      p.globalAlpha = reflet;
+      p.fillStyle = nuit ? '#ffffff' : '#f7f9fc';
+      p.fillRect(x - g / 2, y - g / 2, g, g);
+    }
   }
 });
 
@@ -775,8 +799,9 @@ barreApp.forEach((lien, n) => lien.addEventListener('click', e => {
   const cible = document.querySelector(lien.getAttribute('href'));
   if (!cible || calme()) return;
   e.preventDefault();
-  const avant = [...barreApp].findIndex(l => l.classList.contains('actif'));
-  const sens = n >= avant ? 1 : -1;
+  const sens = 1;
+  glisse = true;
+  bandeau.classList.remove('cache');
   const page = document.querySelector('main');
   page.style.transition = 'transform 0.18s ease-in, opacity 0.18s';
   page.style.transform = 'translateX(' + -30 * sens + '%)';
@@ -790,15 +815,22 @@ barreApp.forEach((lien, n) => lien.addEventListener('click', e => {
       page.style.transform = '';
       page.style.opacity = '';
     }));
+    setTimeout(() => { glisse = false; dernierY = scrollY; }, 400);
   }, 180);
 }));
 
 document.querySelectorAll('.copier').forEach(b => b.addEventListener('click', () => {
   navigator.clipboard.writeText(b.dataset.texte).then(() => {
-    const texte = b.querySelector('span');
-    texte.textContent = t('Adresse copiée');
-    setTimeout(() => texte.textContent = t("Copier l'adresse"), 2000);
+    b.textContent = t('Adresse copiée');
+    setTimeout(() => {
+      b.textContent = t("Copier l'adresse");
+      b.closest('details').open = false;
+    }, 1500);
   });
+}));
+
+document.addEventListener('click', e => document.querySelectorAll('.mail-choix[open]').forEach(d => {
+  if (!d.contains(e.target)) d.open = false;
 }));
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

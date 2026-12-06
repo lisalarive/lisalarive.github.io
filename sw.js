@@ -1,4 +1,4 @@
-const CACHE = 'lisa-v1';
+const CACHE = 'lisa-v2';
 
 const FICHIERS = [
   '/',
