@@ -1808,7 +1808,8 @@ main .projet.apparait.visible:hover {
 .reseau,
 .ondes,
 .ronds-eau,
-.symboles {
+.symboles,
+.etincelles {
   position: absolute;
   top: 0;
   left: calc(50% - 50vw);
@@ -1854,7 +1855,7 @@ main .projet.apparait.visible:hover {
 .chiffres strong { font-size: 1.6rem; color: var(--titre); line-height: 1; }
 .chiffres span { font-size: 0.85rem; color: var(--texte-doux); }
 .recruteur .bref { padding: 14px 18px; border-left: 4px solid var(--bleu-vif); border-radius: 0 12px 12px 0; background: var(--carte); }
-.recruteur .points, .recruteur .reseau, .recruteur .ondes, .recruteur .ronds-eau, .recruteur .symboles, .recruteur .aurore { display: none; }
+.recruteur .points, .recruteur .reseau, .recruteur .ondes, .recruteur .ronds-eau, .recruteur .symboles, .recruteur .etincelles, .recruteur .aurore { display: none; }
 
 .panneau .groupe { margin: 0; }
 .panneau .groupe + .groupe { margin-top: 8px; }
@@ -1875,14 +1876,6 @@ main .projet.apparait.visible:hover {
 }
 .aurore span:nth-child(1) { left: 5%; top: 10%; background: #8ec5f2; animation: flotter 22s ease-in-out infinite alternate; }
 .aurore span:nth-child(2) { right: 5%; bottom: 5%; background: #9fd3f5; animation: flotter 26s ease-in-out infinite alternate-reverse; }
-.aurore span:nth-child(3) { left: -20%; top: -30%; width: 120px; height: 160%; border-radius: 60px; background: #ffffff; rotate: 20deg; animation: reflet 11s ease-in-out infinite; }
-.nuit .aurore span:nth-child(3) { background: #429FE3; }
-@keyframes reflet {
-  0% { left: -20%; opacity: 0; }
-  15% { opacity: 0.9; }
-  60% { left: 110%; opacity: 0; }
-  100% { left: 110%; opacity: 0; }
-}
 .nuit .aurore { opacity: 0.35; }
 @keyframes flotter {
   to { transform: translate(120px, 60px) scale(1.2); }
@@ -1957,3 +1950,14 @@ main .projet.apparait.visible:hover {
   background: radial-gradient(circle 160px at var(--x, -500px) var(--y, -500px), rgba(66, 159, 227, 0.18), transparent);
 }
 .recruteur #certifications::before, .recruteur #certifications::after { display: none; }
+
+.deux-cv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.un-cv h3 { margin: 0; color: var(--titre); }
+.sous-cv { margin: 2px 0 12px; font-size: 0.9rem; color: var(--texte-doux); }
+.deux-cv .apercu-cv { height: 640px; }
+@media (max-width: 800px) { .deux-cv { grid-template-columns: 1fr; } }
+.badge-inria { display: inline-flex; align-items: center; gap: 14px; margin-top: 8px; text-decoration: none; }
+.badge-inria img { width: 110px; height: auto; transition: transform 0.3s; }
+.badge-inria:hover img { transform: rotate(-6deg) scale(1.06); }
+.carte.phare { background: linear-gradient(160deg, #cfe5fa, var(--carte) 75%); border: 2px solid var(--bleu-vif); }
+.nuit .carte.phare { background: linear-gradient(160deg, #1f4473, var(--carte) 75%); }

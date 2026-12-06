@@ -76,7 +76,7 @@ function traduire() {
   document.title = t(titreFr);
   document.querySelectorAll('[href*="CV_Lisa_LARIVE"], [src*="CV_Lisa_LARIVE"]').forEach(e => {
     const attribut = e.hasAttribute('href') ? 'href' : 'src';
-    e.setAttribute(attribut, e.getAttribute(attribut).replace(/CV_Lisa_LARIVE(_EN)?\.pdf/, anglaisActif() ? 'CV_Lisa_LARIVE_EN.pdf' : 'CV_Lisa_LARIVE.pdf'));
+    e.setAttribute(attribut, e.getAttribute(attribut).replace(/CV_Lisa_LARIVE(_ATS)?(_EN)?\.pdf/, (m, ats) => 'CV_Lisa_LARIVE' + (ats || '') + (anglaisActif() ? '_EN' : '') + '.pdf'));
   });
   racine.lang = anglaisActif() ? 'en' : 'fr';
 }
@@ -163,11 +163,13 @@ const chiffres = new IntersectionObserver(entrees => entrees.forEach(e => {
   const n = e.target.firstChild;
   const fin = n.nodeValue;
   const cible = +e.target.dataset.cible;
+  const decimales = (e.target.dataset.cible.split('.')[1] || '').length;
+  const suite = e.target.dataset.suite || '';
   const debut = performance.now();
   const pas = maintenant => {
     const avance = Math.min(1, (maintenant - debut) / 1500);
-    const valeur = Math.round(cible * (1 - Math.pow(1 - avance, 3)));
-    n.nodeValue = avance < 1 ? valeur.toLocaleString(anglaisActif() ? 'en' : 'fr') : fin;
+    const valeur = cible * (1 - Math.pow(1 - avance, 3));
+    n.nodeValue = avance < 1 ? valeur.toLocaleString(anglaisActif() ? 'en' : 'fr', { minimumFractionDigits: decimales, maximumFractionDigits: decimales }) + suite : fin;
     if (avance < 1) requestAnimationFrame(pas);
   };
   requestAnimationFrame(pas);
@@ -486,6 +488,31 @@ lancerToile(document.querySelector('#passions'), '.ronds-eau', (p, l, h, t, sour
   }
 });
 
+const traces = [];
+
+lancerToile(document.querySelector('#formation'), '.etincelles', (p, l, h, t, souris) => {
+  const derniere = traces[traces.length - 1];
+  if (t - souris.bouge < 60 && (!derniere || Math.hypot(derniere.x - souris.x, derniere.y - souris.y) > 26)) {
+    traces.push({ x: souris.x, y: souris.y, debut: t, taille: 8 + Math.random() * 8 });
+  }
+  while (traces.length && t - traces[0].debut > 1400) traces.shift();
+  p.fillStyle = p.strokeStyle;
+  for (const e of traces) {
+    const age = (t - e.debut) / 1400;
+    const r = e.taille * (1 - age * 0.6);
+    const x = e.x;
+    const y = e.y - age * 24;
+    p.globalAlpha = (1 - age) * 0.7;
+    p.beginPath();
+    p.moveTo(x, y - r);
+    p.quadraticCurveTo(x, y, x + r, y);
+    p.quadraticCurveTo(x, y, x, y + r);
+    p.quadraticCurveTo(x, y, x - r, y);
+    p.quadraticCurveTo(x, y, x, y - r);
+    p.fill();
+  }
+});
+
 const signes = ['+', '−', '×', '÷', 'π', '√', 'Σ', '∫', '=', 'x²', '∞', 'Δ'].map((s, n) => ({ s, x: (n * 0.37) % 1, y: (n * 0.61) % 1, v: 0.004 + (n % 4) * 0.002, taille: 16 + (n % 3) * 6 }));
 
 lancerToile(document.querySelector('#tutorat'), '.symboles', (p, l, h, t, souris) => {
@@ -689,7 +716,7 @@ document.addEventListener('click', e => {
     return;
   }
   const lien = e.target.closest('a[download][href*="CV_Lisa_LARIVE"]');
-  if (!lien) {
+  if (!lien || lien.closest('.un-cv')) {
     choixCv.hidden = true;
     return;
   }

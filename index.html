@@ -96,10 +96,10 @@
             <li><strong>Expérience</strong> · Stage low-code chez NIDS Consulting</li>
           </ul>
           <ul class="chiffres">
-            <li><strong>18,6/20</strong><span>API-Culture, projet que j'ai dirigé</span></li>
-            <li><strong>900+</strong><span>collégiennes rencontrées avec Elles bougent</span></li>
-            <li><strong>20/20</strong><span>en NSI au bac, mention Très Bien</span></li>
-            <li><strong>5</strong><span>projets détaillés plus bas</span></li>
+            <li><strong data-cible="18.6" data-suite="/20">18,6/20</strong><span>API-Culture, projet que j'ai dirigé</span></li>
+            <li><strong data-cible="900" data-suite="+">900+</strong><span>collégiennes rencontrées avec Elles bougent</span></li>
+            <li><strong data-cible="20" data-suite="/20">20/20</strong><span>en NSI au bac, mention Très Bien</span></li>
+            <li><strong data-cible="5">5</strong><span>projets détaillés plus bas</span></li>
           </ul>
         </div>
         <div class="cadre-photo"><img class="photo" src="img/lisa.jpg" alt="Portrait de Lisa Larive" width="640" height="640"></div>
@@ -153,15 +153,31 @@
 
     <section id="cv">
       <h2><img class="picto" src="img/pictos/cv.png" alt="">Mon CV</h2>
-      <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE.pdf" title="CV de Lisa Larive"></iframe>
-      <div class="boutons">
-        <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger mon CV</a>
-        <a href="cv/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
+      <div class="deux-cv">
+        <div class="un-cv">
+          <h3>Version graphique</h3>
+          <p class="sous-cv">Mise en page soignée, pour une lecture humaine</p>
+          <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE.pdf" title="CV de Lisa Larive, version graphique" loading="lazy"></iframe>
+          <div class="boutons">
+            <a href="cv/CV_Lisa_LARIVE.pdf" download class="bouton">Télécharger</a>
+            <a href="cv/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
+          </div>
+        </div>
+        <div class="un-cv">
+          <h3>Version ATS</h3>
+          <p class="sous-cv">Une colonne, lisible par les logiciels de recrutement</p>
+          <iframe class="apercu-cv" src="cv/CV_Lisa_LARIVE_ATS.pdf" title="CV de Lisa Larive, version ATS" loading="lazy"></iframe>
+          <div class="boutons">
+            <a href="cv/CV_Lisa_LARIVE_ATS.pdf" download class="bouton">Télécharger</a>
+            <a href="cv/ats/" target="_blank" rel="noopener" class="bouton bouton-clair">Ouvrir</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="formation">
-      <div class="aurore" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="aurore" aria-hidden="true"><span></span><span></span></div>
+      <canvas class="etincelles" aria-hidden="true"></canvas>
       <h2><img class="picto" src="img/pictos/formation.png" alt="">Formation</h2>
       <div class="ligne-parcours">
         <article class="carte">
@@ -199,7 +215,7 @@
       <h2><img class="picto" src="img/pictos/projets.png" alt="">Projets universitaires et personnels</h2>
       <div class="defile-projets">
       <div class="grille-projets">
-        <article class="carte projet">
+        <article class="carte projet phare">
           <a class="lien-image" href="https://larivelisa.dev/apiculture/frontend/index.html" target="_blank" rel="noopener"><img src="img/projets/api-culture.jpg" alt="Page d'accueil d'API-Culture" loading="lazy"></a>
           <div class="carte-entete"><h3><img class="pastille" src="img/projets/projet-api-culture.png" alt="">API-Culture · Quiz de culture générale par IA</h3><span>2026 · 18,6/20</span></div>
           <ul class="chiffres">
@@ -303,7 +319,7 @@
       <h2><img class="picto" src="img/pictos/certification.png" alt="">Certifications</h2>
       <article class="carte">
         <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/inria.jpg" alt="">« L'Intelligence Artificielle… avec intelligence ! » · Inria</h3><span>FUN MOOC</span></div>
-        <a href="https://openbadgepassport.com/app/badge/info/654874" target="_blank" rel="noopener" class="lien">Voir le badge</a>
+        <a class="badge-inria" href="https://openbadgepassport.com/app/badge/info/654874" target="_blank" rel="noopener"><img src="img/badges/inria-ia.svg" alt="Badge de réussite du MOOC Inria" width="110" height="110"><span class="lien">Voir le badge</span></a>
       </article>
       <article class="carte">
         <div class="carte-entete"><h3><img class="logo-ecole" src="img/logos/bafa.png" alt="">BAFA · Brevet d'aptitude aux fonctions d'animateur</h3><span>Obtenu en 2024</span></div>
