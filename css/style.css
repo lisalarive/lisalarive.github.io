@@ -1955,6 +1955,7 @@ main .projet.apparait.visible:hover {
   .barre-app a.centre .picto { filter: brightness(0) invert(1); }
   .barre-app a.centre.actif { background: #125CAB; color: #fff; box-shadow: 0 0 0 4px rgba(66, 159, 227, 0.3), 0 6px 16px rgba(18, 92, 171, 0.4); }
   .remonter, .cv-flottant { display: none; }
+  .bandeau.cache { transform: none; }
 }
 @media print { .barre-app { display: none !important; } }
 

@@ -445,10 +445,11 @@ function lancerToile(section, classe, dessiner) {
   requestAnimationFrame(boucle);
 }
 
-const argent = ['#5d6878', '#7a8596', '#98a3b3', '#b7c0cc', '#d3d9e2', '#eef1f5', '#ffffff'];
+const argent = ['#1f56a3', '#3a73c4', '#5a92de', '#82b1ee', '#acccf7', '#d6e8fc', '#ffffff'];
 const certifs = document.querySelector('#certifications');
-const paillettes = Array.from({ length: innerWidth < 700 ? 900 : 2600 }, () => ({ x: Math.random(), bande: (Math.random() + Math.random() + Math.random() - 1.5) / 1.5, vitesse: 0.000008 + Math.random() * 0.000012, angle: Math.random() * 6.3, tour: 0.0005 + Math.random() * 0.002, taille: 1 + Math.random() * 2.2, teinte: Math.floor(Math.random() * 4), dx: 0, dy: 0 }));
+const paillettes = Array.from({ length: innerWidth < 700 ? 5000 : 12000 }, () => ({ x: Math.random(), y: Math.random(), angle: Math.random() * 6.3, tour: 0.001 + Math.random() * 0.003, taille: 0.6 + Math.random() * 0.9, teinte: Math.floor(Math.random() * 5), dx: 0, dy: 0 }));
 let avantPaillettes = 0;
+const sourisAvant = { x: -1000, y: -1000 };
 
 lancerToile(certifs, '.paillettes', (p, l, h, t, souris) => {
   const zone = certifs.getBoundingClientRect();
@@ -456,38 +457,36 @@ lancerToile(certifs, '.paillettes', (p, l, h, t, souris) => {
   const nuit = racine.classList.contains('nuit');
   const pas = t && avantPaillettes ? Math.min(50, t - avantPaillettes) : 0;
   avantPaillettes = t;
-  const centre = x => h * 0.5 + Math.sin(x * 5 + t / 3000) * h * 0.2 + Math.sin(x * 11 - t / 2000) * h * 0.05;
-  p.fillStyle = nuit ? '#8d9bb0' : '#c3cbd6';
-  for (const largeur of [0.34, 0.24, 0.14]) {
-    p.globalAlpha = 0.12;
-    p.beginPath();
-    for (let i = 0; i <= 40; i++) p.lineTo(i / 40 * l, centre(i / 40) - h * largeur);
-    for (let i = 40; i >= 0; i--) p.lineTo(i / 40 * l, centre(i / 40) + h * largeur);
-    p.fill();
-  }
+  p.globalAlpha = 0.5;
+  p.fillStyle = nuit ? '#17386e' : '#93bdee';
+  p.fillRect(0, 0, l, h);
+  const loin = sourisAvant.x < -500 || souris.x < -500;
+  const vx = loin ? 0 : Math.max(-60, Math.min(60, souris.x - sourisAvant.x));
+  const vy = loin ? 0 : Math.max(-60, Math.min(60, souris.y - sourisAvant.y));
+  sourisAvant.x = souris.x;
+  sourisAvant.y = souris.y;
   for (const s of paillettes) {
-    s.x = (s.x + s.vitesse * pas) % 1;
     s.angle += s.tour * pas;
     let x = s.x * l;
-    let y = centre(s.x) + s.bande * h * 0.3;
+    let y = s.y * h;
     if (t) {
       const d = Math.hypot(x - souris.x, y - souris.y) || 1;
-      const proche = d < 140 ? 1 - d / 140 : 0;
-      s.dx += ((x - souris.x) / d * proche * 25 - s.dx) * 0.03;
-      s.dy += ((y - souris.y) / d * proche * 25 - s.dy) * 0.03;
+      const proche = d < 280 ? 1 - d / 280 : 0;
+      s.dx = (s.dx + (x - souris.x) / d * proche * 3 + vx * proche * 0.5) * 0.96;
+      s.dy = (s.dy + (y - souris.y) / d * proche * 3 + vy * proche * 0.5) * 0.96;
     }
     x += s.dx;
     y += s.dy;
     const face = Math.abs(Math.cos(s.angle));
-    const reflet = Math.pow(face, 20);
+    const reflet = Math.pow(face, 8);
     const w = s.taille * (0.3 + 0.7 * face);
-    p.globalAlpha = 0.55 + reflet * 0.45;
-    p.fillStyle = argent[Math.min(6, s.teinte + Math.round(reflet * 4) + (nuit ? 1 : 0))];
+    p.globalAlpha = 0.6 + reflet * 0.4;
+    p.fillStyle = argent[Math.min(6, s.teinte + Math.round(reflet * 3) + (nuit ? 1 : 0))];
     p.fillRect(x - w / 2, y - s.taille / 2, w, s.taille);
-    if (reflet > 0.8) {
-      const g = s.taille * 1.8;
+    if (reflet > 0.6) {
+      const g = s.taille * 2.4;
       p.globalAlpha = reflet;
-      p.fillStyle = nuit ? '#ffffff' : '#f7f9fc';
+      p.fillStyle = '#ffffff';
       p.fillRect(x - g / 2, y - g / 2, g, g);
     }
   }
@@ -799,24 +798,22 @@ barreApp.forEach((lien, n) => lien.addEventListener('click', e => {
   const cible = document.querySelector(lien.getAttribute('href'));
   if (!cible || calme()) return;
   e.preventDefault();
-  const sens = 1;
   glisse = true;
   bandeau.classList.remove('cache');
   const page = document.querySelector('main');
-  page.style.transition = 'transform 0.18s ease-in, opacity 0.18s';
-  page.style.transform = 'translateX(' + -30 * sens + '%)';
+  page.style.transition = 'opacity 0.12s';
   page.style.opacity = '0';
   setTimeout(() => {
     page.style.transition = 'none';
-    page.style.transform = 'translateX(' + 30 * sens + '%)';
+    page.style.transform = 'translateX(100%)';
+    page.style.opacity = '';
     cible.scrollIntoView({ behavior: 'instant' });
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      page.style.transition = 'transform 0.25s ease-out, opacity 0.25s';
+      page.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)';
       page.style.transform = '';
-      page.style.opacity = '';
     }));
-    setTimeout(() => { glisse = false; dernierY = scrollY; }, 400);
-  }, 180);
+    setTimeout(() => { glisse = false; dernierY = scrollY; }, 500);
+  }, 120);
 }));
 
 document.querySelectorAll('.copier').forEach(b => b.addEventListener('click', () => {
