@@ -6,10 +6,6 @@
 
 **🌐 [larivelisa.dev](https://larivelisa.dev)**
 
-## 🎯 Je recherche un stage
-
-Data Science / IA, idéalement dans la santé, **du 1er juillet au 20 août 2027**.
-
 ## ⚡ En 30 secondes
 
 | | Français | English |
