@@ -29,7 +29,7 @@ const anglais = {
   "Accueil": "Home",
   "Engagements": "Volunteering",
   "classique et pop": "classical and pop",
-  "Dernière mise à jour le 6 décembre 2026": "Last updated on 6 December 2026",
+  "Dernière mise à jour le 10 décembre 2026": "Last updated on 10 December 2026",
   "Copier l'adresse": "Copy address",
   "Adresse copiée": "Address copied",
   "Voir mon site sur téléphone": "View my website on mobile",
